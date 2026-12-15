@@ -23,7 +23,7 @@
   --font-head:'Plus Jakarta Sans',system-ui,sans-serif; --font-body:'Inter',system-ui,sans-serif;
 }
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:84px}
 body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
@@ -40,6 +40,7 @@ p{margin:0}
 .lead{color:var(--muted);font-size:17px;max-width:62ch;margin-top:14px}
 .center{text-align:center}
 .center .lead{margin-left:auto;margin-right:auto}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;background:var(--surface);padding:2px 6px;border-radius:6px;overflow-wrap:anywhere}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 26px;border-radius:var(--r-pill);font-weight:600;font-size:16px;transition:background .2s,color .2s,transform .2s,box-shadow .2s;min-height:48px}
 .btn-primary{background:var(--accent);color:var(--accent-ink)}
 .btn-primary:hover{background:var(--accent-dark);transform:translateY(-2px);box-shadow:var(--shadow-lg)}
@@ -95,7 +96,8 @@ p{margin:0}
 /* STEPS */
 .steps{background:var(--surface);border-radius:calc(var(--r) * 1.5);padding:var(--space-xl) var(--space-l)}
 .steps ol{list-style:none;margin:var(--space-xl) 0 0;padding:0;display:grid;gap:var(--space-l);counter-reset:s}
-.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:start}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;align-items:start}
+.steps li p,.steps li code{overflow-wrap:anywhere}
 .steps li::before{content:counter(s);width:44px;height:44px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-family:var(--font-head);font-weight:800;display:grid;place-items:center}
 .steps li p{color:var(--muted);font-size:16px;margin-top:6px}
 /* PRICING */
@@ -143,13 +145,16 @@ td:last-child,th:last-child{text-align:right;white-space:nowrap}
 .cta .btn{margin-top:28px;background:var(--bg);color:var(--accent)}
 .cta .btn:hover{background:var(--surface);color:var(--accent-dark)}
 .cta code{display:inline-block;margin-top:22px;background:rgba(255,255,255,.14);padding:10px 16px;border-radius:12px;font-size:14px;word-break:break-all}
-/* FOOTER */\nfooter{border-top:1px solid var(--line);padding:var(--space-xl) 0 32px;font-size:14px;color:var(--muted)}
+/* FOOTER */
+footer{border-top:1px solid var(--line);padding:var(--space-xl) 0 32px;font-size:14px;color:var(--muted)}
 .foot{display:grid;gap:24px}
 .foot a:hover{color:var(--accent)}
 .foot ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
 .foot h4{font-family:var(--font-head);color:var(--text);font-size:14px;margin:0 0 10px}
 .copy{border-top:1px solid var(--line);margin-top:32px;padding-top:20px;text-align:center;font-size:13px}
-/* RESPONSIVE */\n@media(min-width:768px){\n  .section{padding:var(--space-3xl) 0}
+/* RESPONSIVE */
+@media(min-width:768px){
+  .section{padding:var(--space-3xl) 0}
   .hero{padding:var(--space-3xl) 0 var(--space-2xl)}
   .grid-3{grid-template-columns:repeat(2,1fr)}
   .plans{grid-template-columns:repeat(3,1fr);align-items:stretch}
@@ -160,7 +165,8 @@ td:last-child,th:last-child{text-align:right;white-space:nowrap}
   .foot{grid-template-columns:2fr 1fr 1fr}
   .nav-cta{display:inline-flex;padding:10px 20px;min-height:42px;font-size:15px}
 }
-@media(min-width:1024px){\n  .nav-links{display:flex}
+@media(min-width:1024px){
+  .nav-links{display:flex}
   .hero-grid{grid-template-columns:1.05fr .95fr;align-items:center;gap:56px}
   .grid-3{grid-template-columns:repeat(3,1fr)}
 }
@@ -383,8 +389,8 @@ td:last-child,th:last-child{text-align:right;white-space:nowrap}
         </div>
         <div style="display:grid;gap:18px">
           <div>
-            <label for="model">Model AI</label>
-            <select id="model">
+            <label for="calcModel">Model AI</label>
+            <select id="calcModel">
               <option value="8,32">GPT-4o mini</option>
               <option value="80,320">GPT-4o</option>
               <option value="85,425">Claude Sonnet</option>
