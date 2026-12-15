@@ -6,12 +6,23 @@
   var btn = document.getElementById('menuBtn');
   var nav = document.getElementById('nav');
   var head = document.querySelector('.head');
+  var backdrop = document.getElementById('navBackdrop');
 
   function setOpen(open) {
     if (!btn || !nav) return;
     nav.classList.toggle('open', open);
     btn.setAttribute('aria-expanded', open ? 'true' : 'false');
     btn.setAttribute('aria-label', open ? 'Tutup menu' : 'Buka menu');
+    document.body.classList.toggle('menu-open', open);
+    if (backdrop) {
+      backdrop.classList.toggle('show', open);
+      backdrop.setAttribute('aria-hidden', open ? 'false' : 'true');
+      backdrop.tabIndex = open ? 0 : -1;
+    }
+    if (open) {
+      var first = nav.querySelector('a');
+      if (first) first.focus({ preventScroll: true });
+    }
   }
 
   if (btn && nav) {
@@ -21,10 +32,25 @@
     nav.addEventListener('click', function (e) {
       if (e.target.closest('a')) setOpen(false);
     });
+    if (backdrop) {
+      backdrop.addEventListener('click', function () {
+        setOpen(false);
+        btn.focus();
+      });
+    }
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') {
         setOpen(false);
         btn.focus();
+      }
+      // jaga fokus tetap di dalam panel menu saat terbuka
+      if (e.key === 'Tab' && btn.getAttribute('aria-expanded') === 'true') {
+        var items = nav.querySelectorAll('a, button');
+        if (!items.length) return;
+        var first = items[0];
+        var last = items[items.length - 1];
+        if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+        else if (e.shiftKey && (document.activeElement === first || document.activeElement === btn)) { e.preventDefault(); last.focus(); }
       }
     });
     var mq = window.matchMedia('(min-width: 901px)');

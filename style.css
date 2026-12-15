@@ -266,6 +266,7 @@ input[type=range]:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
 /* ---------- responsive ---------- */
 @media (max-width:900px){
   :root{--sec-t:76px;--sec-b:64px}
+  .nav{z-index:45}
   .head-in{gap:12px}
   .nav{
     position:fixed;inset:66px 0 auto 0;margin-left:0;background:var(--bg);border-bottom:1px solid var(--hair);
@@ -273,6 +274,10 @@ input[type=range]:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
     transform:translateY(-120%);transition:transform .24s ease;visibility:hidden;
   }
   .nav.open{transform:translateY(0);visibility:visible;box-shadow:0 18px 40px -22px rgba(20,22,20,.28)}
+  .nav{max-height:calc(100dvh - 66px);overflow-y:auto;overscroll-behavior:contain}
+  .nav-backdrop{position:fixed;inset:66px 0 0 0;z-index:40;background:rgba(20,22,20,.32);border:0;padding:0;opacity:0;pointer-events:none;transition:opacity .24s ease}
+  .nav-backdrop.show{opacity:1;pointer-events:auto}
+  body.menu-open{overflow:hidden}
   .nav > a:not(.btn){padding:14px 6px;font-size:16px;border-bottom:1px solid var(--hair);border-radius:0}
   .nav-mobile-act{display:flex;gap:8px;padding-top:16px;border-top:1px solid var(--hair);margin-top:6px}
   .nav-mobile-act .btn{flex:1}
