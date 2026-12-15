@@ -24,7 +24,7 @@ Landing page SaaS untuk **tamirouter** — layanan jual token AI (kredit prabaya
 
 - Nomor WhatsApp: cari `6281234567890` di `index.html` (2 tempat: CTA dan footer)
 - Email: `halo@tamirouter.id`
-- Tarif per model di tabel `#model` dan opsi `<select id="model">` pada kalkulator (format `masuk,keluar` per 1K token)
+- Tarif per model di tabel `#model` dan opsi `<select id="calcModel">` pada kalkulator (format `masuk,keluar` per 1K token)
 - Endpoint API contoh: `https://api.tamirouter.id/v1`
 - Nama penyedia di baris logo masih teks biasa — ganti dengan logo resmi bila sudah ada lisensi pemakaian
 
