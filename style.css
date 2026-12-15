@@ -268,7 +268,7 @@ input[type=range]:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
   :root{--sec-t:76px;--sec-b:64px}
   .head-in{gap:12px}
   .nav{
-    position:fixed;inset:66px 0 auto 0;background:var(--bg);border-bottom:1px solid var(--hair);
+    position:fixed;inset:66px 0 auto 0;margin-left:0;background:var(--bg);border-bottom:1px solid var(--hair);
     flex-direction:column;align-items:stretch;gap:2px;padding:14px var(--pad) 22px;
     transform:translateY(-120%);transition:transform .24s ease;visibility:hidden;
   }

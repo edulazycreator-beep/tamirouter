@@ -19,3 +19,4 @@ Landing page SaaS token AI pay-as-you-go (statis, 1 halaman).
 - `git clone`/`curl` ke github.com & raw.githubusercontent sering timeout di runner → unduh file via `cdn.jsdelivr.net/gh/owner/repo@main/...` agar bisa dibuka dan diuji lokal.
 - Uji tampilan dengan `runner__browse` ke path lokal (`/work/situs/index.html`) — tidak perlu menunggu Pages selesai build.
 - Aksi pengguna di `steps` (select/fill) harus dijalankan ulang tiap pemeriksaan; state tidak terbawa antar panggilan browse.
+- `.nav{margin-left:8px}` dari aturan desktop tetap aktif saat panel jadi `position:fixed` di mobile → panel bergeser 8px, celah bergaris di kiri, kanan terpotong → reset `margin-left:0` di dalam media query; diagnosa dengan iframe sempit + `getBoundingClientRect()` untuk mengukur posisi panel, bukan menebak dari screenshot.
