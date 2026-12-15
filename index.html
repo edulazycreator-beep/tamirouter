@@ -90,7 +90,104 @@
     </div>
   </div>
 </section>
-<!-- SECTIONS -->
+<section class="logos" aria-labelledby="cap-logos">
+  <div class="shell">
+    <p class="logos-cap" id="cap-logos">Dipakai untuk membangun produk dengan model dari</p>
+    <ul class="logos-row">
+      <li>OpenAI</li><li>Anthropic</li><li>Google</li><li>Meta</li><li>Mistral</li><li>DeepSeek</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" id="model" aria-labelledby="h-model">
+  <div class="shell">
+    <header class="band-head">
+      <p class="eyebrow">Kenapa tamirouter</p>
+      <h2 id="h-model">Satu saldo, banyak model,<br>angka yang bisa kamu hitung.</h2>
+      <p class="band-lede">Kami tidak menjual langganan bulanan. Kamu membeli token, dan token itu dipotong per request dengan tarif yang tertulis terbuka di halaman ini.</p>
+    </header>
+
+    <div class="rows">
+      <article class="row">
+        <div class="row-copy">
+          <p class="step-no">01</p>
+          <h3>Router yang memilih model termurah yang sanggup</h3>
+          <p>Tentukan kebutuhan — panjang konteks, kecepatan, atau kualitas — dan tamirouter mengarahkan request ke model yang paling murah yang memenuhi syarat. Kamu tetap bisa mengunci satu model bila butuh hasil yang konsisten.</p>
+          <ul class="ticks"><li>Aturan fallback otomatis bila model sedang penuh</li><li>Kunci model per API key</li></ul>
+        </div>
+        <div class="row-media">
+          <div class="mini">
+            <p class="mini-kicker">Permintaan</p>
+            <p class="mini-line"><code>model: "auto-cepat"</code></p>
+            <p class="mini-arrow" aria-hidden="true">↓</p>
+            <p class="mini-result">diteruskan ke <strong>gemini-2.0-flash</strong> · Rp 0,003 / 1K token</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="row row-flip">
+        <div class="row-copy">
+          <p class="step-no">02</p>
+          <h3>Tarif per 1K token, tanpa biaya tersembunyi</h3>
+          <p>Harga masuk dan harga keluar ditampilkan terpisah, sama seperti yang ditagihkan penyedia. Tidak ada markup per request, tidak ada biaya bulanan, tidak ada minimum pemakaian.</p>
+          <ul class="ticks"><li>Harga dalam rupiah, bukan kurs yang berubah diam-diam</li><li>Rincian biaya per request tersimpan 90 hari</li></ul>
+        </div>
+        <div class="row-media">
+          <div class="mini mini-price">
+            <div class="mini-price-row"><span>Masukan</span><b>Rp 0,15 / 1K</b></div>
+            <div class="mini-price-row"><span>Keluaran</span><b>Rp 0,60 / 1K</b></div>
+            <div class="mini-price-row mini-price-total"><span>Biaya tambahan</span><b>Rp 0</b></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="row">
+        <div class="row-copy">
+          <p class="step-no">03</p>
+          <h3>Ganti satu baris, kode lama tetap jalan</h3>
+          <p>Endpoint tamirouter kompatibel dengan API OpenAI. Arahkan <code>base_url</code> ke server kami dan pakai API key tamirouter — SDK Python, Node, LangChain, dan alat lain langsung berfungsi.</p>
+          <ul class="ticks"><li>Streaming, function calling, dan vision didukung</li><li>Log request bisa diunduh sebagai CSV</li></ul>
+        </div>
+        <div class="row-media">
+          <div class="mini mini-code" role="img" aria-label="Contoh kode Python mengarahkan base_url ke api.tamirouter.id">
+            <p class="mini-kicker">Python</p>
+            <pre><code>client = OpenAI(
+  base_url="https://api.tamirouter.id/v1",
+  api_key="tr_live_••••"
+)</code></pre>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band band-tint" id="cara" aria-labelledby="h-cara">
+  <div class="shell">
+    <header class="band-head">
+      <p class="eyebrow">Cara kerja</p>
+      <h2 id="h-cara">Dari isi saldo ke request pertama<br>dalam hitungan menit.</h2>
+    </header>
+    <ol class="steps">
+      <li>
+        <p class="step-no">1</p>
+        <h3>Buat akun &amp; isi saldo</h3>
+        <p>Daftar dengan email, pilih nominal kredit, bayar lewat transfer bank atau QRIS. Saldo langsung masuk ke akun.</p>
+      </li>
+      <li>
+        <p class="step-no">2</p>
+        <h3>Buat API key</h3>
+        <p>Satu key per proyek, lengkap dengan batas anggaran sendiri supaya satu eksperimen tidak menghabiskan saldo.</p>
+      </li>
+      <li>
+        <p class="step-no">3</p>
+        <h3>Kirim request pertama</h3>
+        <p>Pakai endpoint kompatibel OpenAI. Pemakaian tercatat per request, saldo terpotong sesuai token yang terpakai.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+<!-- SECTIONS2 -->
 </main>
 </body>
 </html>
