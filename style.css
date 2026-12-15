@@ -117,4 +117,59 @@ code{font-family:var(--mono);font-size:.86em;background:var(--accent-wash);paddi
 .band-tint{background:var(--tint)}
 .band-head{max-width:44rem;margin-bottom:44px}
 .band-lede{font-size:1.06rem;color:var(--ink-2);margin-top:18px}
-/* STYLE2 */
+/* ---------- logo cloud ---------- */
+.logos{padding-block:8px 60px}
+.logos-cap{font-size:.9rem;color:var(--muted);text-align:center;margin-bottom:22px}
+.logos-row{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:18px 34px;list-style:none;margin:0;padding:0}
+.logos-row li{font-family:var(--display);font-size:1.02rem;font-weight:600;letter-spacing:-.015em;color:#3d4b45}
+
+/* ---------- feature rows ---------- */
+.rows{display:grid;gap:44px}
+.row{display:grid;gap:26px}
+.row-copy h3{margin-bottom:12px}
+.row-copy p{color:var(--ink-2);font-size:1.02rem;max-width:33em}
+.step-no{font-family:var(--display);font-size:.8rem;font-weight:600;letter-spacing:.1em;color:var(--accent);margin-bottom:12px}
+.ticks{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:9px;font-size:.97rem;color:var(--ink-2)}
+.ticks li{display:grid;grid-template-columns:18px 1fr;gap:10px;align-items:start}
+.ticks li::before{content:"";width:18px;height:18px;margin-top:4px;border-radius:50%;background:var(--accent-wash);box-shadow:inset 0 0 0 1.5px var(--accent);background-image:linear-gradient(var(--accent),var(--accent));background-size:8px 2px;background-repeat:no-repeat;background-position:center}
+.row-media{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:0 18px 36px -30px rgba(10,60,45,.5)}
+.mini{display:grid;gap:10px;font-family:var(--display)}
+.mini-kicker{font-family:var(--display);font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.mini-line{margin:0}
+.mini-line code{font-size:.86rem;display:inline-block;padding:.35em .7em}
+.mini-arrow{color:var(--accent);font-size:1.1rem;line-height:1}
+.mini-result{font-size:.95rem;color:var(--ink-2);border-top:1px solid var(--line);padding-top:12px}
+.mini-result strong{font-weight:600;color:var(--ink);font-family:var(--mono);font-size:.9rem}
+.mini-price{gap:0}
+.mini-price-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:11px 0;border-top:1px solid #eef2f0;font-size:.92rem;color:var(--muted)}
+.mini-price-row:first-child{border-top:0}
+.mini-price-row b{font-size:1.02rem;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.mini-price-total{border-top:1.5px solid var(--line);margin-top:4px}
+.mini-price-total b{color:var(--accent-deep)}
+.mini-code pre{margin:0;overflow-x:auto;background:var(--inverse);color:#e8efeb;border-radius:12px;padding:16px 18px;font-family:var(--mono);font-size:.8rem;line-height:1.62}
+.mini-code pre code{background:none;color:inherit;padding:0;font-size:inherit}
+
+/* ---------- process ---------- */
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.steps li{position:relative;padding:0 0 26px 34px;border-left:1.5px solid #c3d3cb}
+.steps li:last-child{border-left-color:transparent;padding-bottom:0}
+.steps .step-no{position:absolute;left:-15px;top:-2px;width:29px;height:29px;display:grid;place-items:center;border-radius:50%;background:var(--ground);border:1.5px solid var(--accent);color:var(--accent-deep);font-size:.82rem;margin:0}
+.steps h3{margin:.1em 0 .45em}
+.steps p{color:var(--ink-2);font-size:.99rem;max-width:30em}
+
+/* ---------- testimonials ---------- */
+.quote-lead{margin:0 0 34px}
+.quote-lead blockquote{margin:0}
+.quote-lead p{font-family:var(--read);font-size:1.3rem;line-height:1.5;color:var(--ink);max-width:39em}
+.quote-lead figcaption{margin-top:20px}
+.quotes{display:grid;gap:22px}
+.quote{margin:0;border-top:1px solid var(--line);padding-top:20px}
+.quote blockquote{margin:0}
+.quote p{font-size:1.02rem;color:var(--ink-2)}
+.quote figcaption{margin-top:16px}
+figcaption{display:flex;align-items:center;gap:12px}
+.avatar{width:38px;height:38px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--accent-wash);color:var(--accent-deep);font-family:var(--display);font-size:.78rem;font-weight:600;letter-spacing:.02em}
+.who{display:grid}
+.who b{font-family:var(--display);font-size:.95rem;font-weight:600}
+.who span{font-size:.88rem;color:var(--muted)}
+/* STYLE3 */
