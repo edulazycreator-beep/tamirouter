@@ -1,0 +1,21 @@
+# CATATAN — tamirouter
+
+Landing page SaaS token AI pay-as-you-go (statis, 1 halaman).
+
+## Struktur
+- `index.html` — seluruh halaman, CSS di `<style>`, token warna/ukuran di `:root` (tema SaaS modern, aksen `#5B5BF7`).
+- `script.js` — kalkulator biaya (`#calcModel`, `#volume`) + akordeon FAQ.
+- `README.md` — ringkasan proyek.
+- Terbit: https://edulazycreator-beep.github.io/tamirouter/
+
+## Cara kerja
+- Tanpa build step. Buka `index.html` langsung atau publikasikan via GitHub Pages (branch `main`, folder `/`).
+- Harga model ada di satu objek `MODELS` di `script.js` dan di tabel `index.html` — ubah keduanya bersamaan.
+- Nomor WhatsApp & email masih placeholder (`wa.me/6281234567890`, `halo@tamirouter.id`): ganti dengan nomor asli.
+
+## Pelajaran
+- `id` ganda (`section#model` vs `select#model`) → `getElementById` diam-diam mengembalikan `<section>`, kalkulator & FAQ mati → beri id unik (`#calcModel`) dan cek daftar id sebelum menaruh JS.
+- Literal `\n` di dalam CSS mematikan seluruh rule setelahnya (CTA, footer, media query hilang) → tulis newline asli di CSS, jangan escape.
+- `git clone`/`curl` ke github.com & raw.githubusercontent sering timeout di runner → unduh file via `cdn.jsdelivr.net/gh/owner/repo@main/...` agar bisa dibuka dan diuji lokal.
+- Uji tampilan dengan `runner__browse` ke path lokal (`/work/situs/index.html`) — tidak perlu menunggu Pages selesai build.
+- Aksi pengguna di `steps` (select/fill) harus dijalankan ulang tiap pemeriksaan; state tidak terbawa antar panggilan browse.
