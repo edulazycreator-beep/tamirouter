@@ -1,6 +1,6 @@
 // tamirouter — kalkulator simulasi biaya token
 (function () {
-  var model = document.getElementById('model');
+  var model = document.getElementById('calcModel');
   var volume = document.getElementById('volume');
   var volOut = document.getElementById('volOut');
   var costOut = document.getElementById('costOut');
