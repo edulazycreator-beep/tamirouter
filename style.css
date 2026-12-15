@@ -308,10 +308,16 @@ input[type=range]:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
   .close{margin-left:var(--pad);margin-right:var(--pad);border-radius:var(--r-card)}
   .close-in{flex-direction:column;align-items:flex-start}
   .close-act{width:100%}
-  .close-act .btn{flex:1}
+  .close-act .btn{flex:1;min-width:0}
   .foot-in{grid-template-columns:1fr 1fr;gap:28px}
   .foot-brand{grid-column:1/-1}
   .foot-base{flex-direction:column;align-items:flex-start}
+}
+@media (max-width:430px){
+  .close-in{padding:32px 24px;gap:20px}
+  .close-act{flex-direction:column;gap:8px}
+  .close-act .btn{width:100%;white-space:nowrap;padding:13px 14px}
+  .close-txt h2{font-size:25px;line-height:1.12}
 }
 @media (max-width:360px){
   .head-in{gap:10px}
