@@ -1,381 +1,403 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>tamirouter — Beli Token AI, Satu API untuk Semua Model</title>
-<meta name="description" content="tamirouter menjual token AI prabayar: GPT, Claude, Gemini, Llama, DeepSeek lewat satu API kompatibel OpenAI. Bayar per token, tanpa langganan.">
-<meta name="theme-color" content="#edf7f2">
-<meta property="og:title" content="tamirouter — Token AI Prabayar, Satu API">
-<meta property="og:description" content="Isi saldo, pakai model apa pun lewat satu endpoint. Bayar sesuai token yang benar-benar terpakai.">
+<title>tamirouter — satu kunci untuk berbagai model AI</title>
+<meta name="description" content="tamirouter adalah gateway token AI prabayar: satu kunci API untuk OpenAI, Claude, Gemini, DeepSeek, Qwen, dan Llama. Bayar murni sesuai pemakaian, tanpa langganan.">
+<meta name="theme-color" content="#f6f7f2">
+<meta property="og:title" content="tamirouter — satu kunci untuk berbagai model AI">
+<meta property="og:description" content="Satu kunci API, 48 model AI, tagihan per token. Tanpa biaya bulanan, saldo tidak hangus.">
 <meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<a class="skip" href="#utama">Lewati ke konten utama</a>
+<a class="skip" href="#main">Lewati ke konten</a>
 
-<header class="site-head">
-  <div class="shell head-in">
-    <a class="brand" href="#top" aria-label="tamirouter, kembali ke atas">
-      <svg class="brand-mark" viewBox="0 0 28 28" aria-hidden="true" focusable="false"><path d="M5 7h18M14 7v15" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M8.5 13.5h11" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" opacity=".45"/><circle cx="14" cy="21.5" r="1.9" fill="currentColor"/></svg>
-      <span class="brand-word">tamirouter</span>
+<header class="head" id="top">
+  <div class="head-in">
+    <a class="brand" href="#top" aria-label="tamirouter, ke awal halaman">
+      <svg viewBox="0 0 24 24" aria-hidden="true" class="brand-mark"><rect x="2" y="2" width="6" height="6"/><rect x="10" y="2" width="6" height="6" opacity=".45"/><rect x="2" y="10" width="6" height="6" opacity=".45"/><rect x="10" y="10" width="6" height="6"/><rect x="16" y="8" width="6" height="6"/><rect x="10" y="18" width="6" height="4" opacity=".7"/></svg>
+      <span>tamirouter</span>
     </a>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" id="menuBtn">
-      <span class="menu-txt">Menu</span>
-      <span class="menu-bars" aria-hidden="true"><i></i><i></i></span>
-    </button>
     <nav class="nav" id="nav" aria-label="Navigasi utama">
-      <ul class="nav-list">
-        <li><a href="#model">Model &amp; tarif</a></li>
-        <li><a href="#cara">Cara kerja</a></li>
-        <li><a href="#harga">Harga</a></li>
-        <li><a href="#tanya">Tanya jawab</a></li>
-      </ul>
-      <div class="nav-acts">
-        <a class="btn btn-ghost" href="#dok">Dokumentasi</a>
-        <a class="btn btn-solid" href="#harga">Isi saldo</a>
+      <a href="#model">Model</a>
+      <a href="#harga">Harga</a>
+      <a href="#dev">Developer</a>
+      <a href="#tanya">FAQ</a>
+      <div class="nav-mobile-act">
+        <a class="btn btn-ghost" href="#masuk">Masuk</a>
+        <a class="btn btn-ink" href="#harga">Mulai sekarang</a>
       </div>
     </nav>
+    <div class="head-act">
+      <a class="head-link" href="#masuk">Masuk</a>
+      <a class="btn btn-ink" href="#harga">Mulai <svg viewBox="0 0 16 16" aria-hidden="true" class="arw"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Buka menu"><span></span><span></span></button>
+    </div>
   </div>
 </header>
 
-<main id="utama">
-<section class="hero" id="top">
-  <div class="shell hero-grid">
-    <div class="hero-copy">
-      <p class="eyebrow">Token AI prabayar</p>
-      <h1>Token untuk<br>semua model AI.<br><em>Satu tagihan.</em></h1>
-      <p class="lede">tamirouter menjual token per model — GPT, Claude, Gemini, Llama, DeepSeek — lewat satu API yang kompatibel dengan SDK OpenAI. Isi saldo sekali, potong sesuai token yang benar-benar terpakai.</p>
-      <div class="hero-acts">
-        <a class="btn btn-solid btn-lg" href="#harga">Beli token sekarang</a>
-        <a class="btn btn-line btn-lg" href="#model">Lihat tarif per model</a>
-      </div>
-      <p class="trust">Tanpa kartu kredit untuk mulai. Saldo tidak hangus, bisa dipakai lintas proyek.</p>
-      <dl class="stats">
-        <div><dt>Model tersedia</dt><dd>48</dd></div>
-        <div><dt>Biaya tambahan</dt><dd>0%</dd></div>
-        <div><dt>Uptime 90 hari</dt><dd>99,98%</dd></div>
-      </dl>
-    </div>
+<main id="main">
 
-    <div class="hero-stage">
-      <figure class="browser" aria-labelledby="cap-dash">
-        <div class="browser-bar">
-          <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-          <span class="url">app.tamirouter.id/pemakaian</span>
-        </div>
-        <div class="panel">
-          <div class="panel-top">
-            <div>
-              <p class="panel-kicker">Sisa saldo</p>
-              <p class="panel-balance">Rp 128.450</p>
-              <p class="panel-note">≈ 8,6 juta token GPT-4o mini</p>
-            </div>
-            <span class="chip">Aktif</span>
-          </div>
-          <div class="spark" aria-hidden="true">
-            <span style="--h:38%"></span><span style="--h:52%"></span><span style="--h:41%"></span><span style="--h:64%"></span><span style="--h:48%"></span><span style="--h:78%"></span><span style="--h:58%"></span><span style="--h:88%"></span><span style="--h:70%"></span><span style="--h:96%"></span>
-          </div>
-          <ul class="log">
-            <li><span class="log-model">claude-sonnet-4</span><span class="log-tok">12.480 tok</span><span class="log-cost">Rp 2.340</span></li>
-            <li><span class="log-model">gpt-4o-mini</span><span class="log-tok">38.910 tok</span><span class="log-cost">Rp 590</span></li>
-            <li><span class="log-model">gemini-2.0-flash</span><span class="log-tok">21.300 tok</span><span class="log-cost">Rp 210</span></li>
-          </ul>
-        </div>
-        <figcaption id="cap-dash" class="caption">Contoh tampilan dasbor pemakaian. Angka pada gambar ini fiktif.</figcaption>
-      </figure>
+<section class="hero">
+  <div class="wrap hero-txt">
+    <p class="eyebrow">Gateway token AI · bayar per pemakaian</p>
+    <h1>Satu kunci untuk<br>berbagai model AI.</h1>
+    <p class="lede">Sambungkan aplikasi ke OpenAI, Claude, Gemini, DeepSeek, Qwen, dan Llama lewat satu endpoint. Isi saldo, pakai token seperlunya, tanpa langganan bulanan.</p>
+    <div class="hero-act">
+      <a class="btn btn-ink btn-lg" href="#harga">Dapatkan kunci API <svg viewBox="0 0 16 16" aria-hidden="true" class="arw"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="btn btn-plain btn-lg" href="#kalkulator">Hitung biaya</a>
     </div>
+    <p class="trust">Tanpa kartu kredit untuk mulai · saldo tidak hangus · tagihan per 1.000 token</p>
   </div>
+  <figure class="art">
+    <img src="assets/hero-pixel.svg" width="2400" height="760" alt="Ilustrasi piksel lanskap pesisir Nusantara: gunung berundak, perahu layar di laut, dan mercusuar di tebing.">
+  </figure>
+  <ul class="kpi">
+    <li><b>48</b><span>model siap pakai</span></li>
+    <li><b>Rp 0</b><span>biaya bulanan</span></li>
+    <li><b>99,98%</b><span>waktu aktif</span></li>
+  </ul>
 </section>
-<section class="logos" aria-labelledby="cap-logos">
-  <div class="shell">
-    <p class="logos-cap" id="cap-logos">Dipakai untuk membangun produk dengan model dari</p>
+
+<section class="logos" aria-label="Model yang tersedia">
+  <div class="wrap logos-in">
+    <p class="logos-cap">Terhubung ke model dari</p>
     <ul class="logos-row">
-      <li>OpenAI</li><li>Anthropic</li><li>Google</li><li>Meta</li><li>Mistral</li><li>DeepSeek</li>
+      <li><span class="dot"></span>OpenAI</li>
+      <li><span class="dot"></span>Anthropic</li>
+      <li><span class="dot"></span>Google</li>
+      <li><span class="dot"></span>DeepSeek</li>
+      <li><span class="dot"></span>Qwen</li>
+      <li><span class="dot"></span>Meta</li>
     </ul>
   </div>
 </section>
-
-<section class="band" id="model" aria-labelledby="h-model">
-  <div class="shell">
-    <header class="band-head">
+<section class="feat" id="model">
+  <div class="wrap">
+    <div class="sec-head">
       <p class="eyebrow">Kenapa tamirouter</p>
-      <h2 id="h-model">Satu saldo, banyak model,<br>angka yang bisa kamu hitung.</h2>
-      <p class="band-lede">Kami tidak menjual langganan bulanan. Kamu membeli token, dan token itu dipotong per request dengan tarif yang tertulis terbuka di halaman ini.</p>
-    </header>
+      <h2>Satu tagihan, banyak model.</h2>
+    </div>
 
-    <div class="rows">
-      <article class="row">
-        <div class="row-copy">
-          <p class="step-no">01</p>
-          <h3>Router yang memilih model termurah yang sanggup</h3>
-          <p>Tentukan kebutuhan — panjang konteks, kecepatan, atau kualitas — dan tamirouter mengarahkan request ke model yang paling murah yang memenuhi syarat. Kamu tetap bisa mengunci satu model bila butuh hasil yang konsisten.</p>
-          <ul class="ticks"><li>Aturan fallback otomatis bila model sedang penuh</li><li>Kunci model per API key</li></ul>
+    <div class="row">
+      <div class="row-txt">
+        <span class="idx">01</span>
+        <h3>Router yang memilih model termurah.</h3>
+        <p>Kirim satu permintaan, tamirouter mengarahkannya ke model yang paling hemat untuk tugas itu. Bisa juga dipaksa ke model tertentu dengan satu parameter.</p>
+        <ul class="ticks">
+          <li>Fallback otomatis bila penyedia sedang gangguan</li>
+          <li>Batas biaya per kunci API</li>
+        </ul>
+      </div>
+      <div class="row-ui">
+        <div class="ui-card">
+          <div class="ui-bar"><span>router.log</span><span class="live">live</span></div>
+          <pre class="mono ui-pre">POST /v1/chat/completions
+tugas      : ringkas dokumen
+dipilih    : gpt-4o-mini
+alasan     : termurah, konteks cukup
+biaya      : Rp 76</pre>
         </div>
-        <div class="row-media">
-          <div class="mini">
-            <p class="mini-kicker">Permintaan</p>
-            <p class="mini-line"><code>model: "auto-cepat"</code></p>
-            <p class="mini-arrow" aria-hidden="true">↓</p>
-            <p class="mini-result">diteruskan ke <strong>gemini-2.0-flash</strong> · Rp 0,003 / 1K token</p>
-          </div>
-        </div>
-      </article>
+      </div>
+    </div>
 
-      <article class="row row-flip">
-        <div class="row-copy">
-          <p class="step-no">02</p>
-          <h3>Tarif per 1K token, tanpa biaya tersembunyi</h3>
-          <p>Harga masuk dan harga keluar ditampilkan terpisah, sama seperti yang ditagihkan penyedia. Tidak ada markup per request, tidak ada biaya bulanan, tidak ada minimum pemakaian.</p>
-          <ul class="ticks"><li>Harga dalam rupiah, bukan kurs yang berubah diam-diam</li><li>Rincian biaya per request tersimpan 90 hari</li></ul>
+    <div class="row rev">
+      <div class="row-txt">
+        <span class="idx">02</span>
+        <h3>Tarif per 1.000 token, tanpa kejutan.</h3>
+        <p>Harga masukan, cache, dan keluaran ditampilkan terbuka untuk setiap model. Tidak ada kurs tersembunyi, tidak ada biaya kursi per anggota tim.</p>
+        <ul class="ticks">
+          <li>Rincian per permintaan di dasbor</li>
+          <li>Ekspor CSV untuk pembukuan</li>
+        </ul>
+      </div>
+      <div class="row-ui">
+        <div class="ui-card">
+          <div class="ui-bar"><span>tarif · per 1K token</span><span class="live">IDR</span></div>
+          <table class="ui-table">
+            <tbody>
+              <tr><th scope="row">gpt-4o-mini</th><td>Rp 2,3</td><td class="mut">Rp 9,1</td></tr>
+              <tr><th scope="row">claude-sonnet</th><td>Rp 46,9</td><td class="mut">Rp 234,2</td></tr>
+              <tr><th scope="row">gemini-flash</th><td>Rp 1,2</td><td class="mut">Rp 4,6</td></tr>
+            </tbody>
+          </table>
+          <p class="ui-note">Masukan · keluaran</p>
         </div>
-        <div class="row-media">
-          <div class="mini mini-price">
-            <div class="mini-price-row"><span>Masukan</span><b>Rp 0,15 / 1K</b></div>
-            <div class="mini-price-row"><span>Keluaran</span><b>Rp 0,60 / 1K</b></div>
-            <div class="mini-price-row mini-price-total"><span>Biaya tambahan</span><b>Rp 0</b></div>
-          </div>
-        </div>
-      </article>
+      </div>
+    </div>
 
-      <article class="row">
-        <div class="row-copy">
-          <p class="step-no">03</p>
-          <h3>Ganti satu baris, kode lama tetap jalan</h3>
-          <p>Endpoint tamirouter kompatibel dengan API OpenAI. Arahkan <code>base_url</code> ke server kami dan pakai API key tamirouter — SDK Python, Node, LangChain, dan alat lain langsung berfungsi.</p>
-          <ul class="ticks"><li>Streaming, function calling, dan vision didukung</li><li>Log request bisa diunduh sebagai CSV</li></ul>
-        </div>
-        <div class="row-media">
-          <div class="mini mini-code" role="img" aria-label="Contoh kode Python mengarahkan base_url ke api.tamirouter.id">
-            <p class="mini-kicker">Python</p>
-            <pre><code>client = OpenAI(
+    <div class="row">
+      <div class="row-txt">
+        <span class="idx">03</span>
+        <h3>Kompatibel dengan kode yang sudah ada.</h3>
+        <p>Ganti base URL dan kunci API, sisanya tetap. SDK OpenAI, LangChain, dan klien HTTP apa pun langsung jalan.</p>
+        <ul class="ticks">
+          <li>Streaming dan tool calling didukung</li>
+          <li>Kunci terpisah untuk tiap proyek</li>
+        </ul>
+      </div>
+      <div class="row-ui">
+        <div class="ui-card">
+          <div class="ui-bar"><span>python</span><span class="live">salin</span></div>
+          <pre class="mono ui-pre">from openai import OpenAI
+client = OpenAI(
   base_url="https://api.tamirouter.id/v1",
-  api_key="tr_live_••••"
-)</code></pre>
-          </div>
+  api_key="tr_live_...",
+)</pre>
         </div>
-      </article>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="band band-tint" id="cara" aria-labelledby="h-cara">
-  <div class="shell">
-    <header class="band-head">
-      <p class="eyebrow">Cara kerja</p>
-      <h2 id="h-cara">Dari isi saldo ke request pertama<br>dalam hitungan menit.</h2>
-    </header>
+<section class="proc" id="dev">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Mulai dalam 3 langkah</p>
+      <h2>Dari daftar sampai token pertama.</h2>
+    </div>
     <ol class="steps">
       <li>
-        <p class="step-no">1</p>
-        <h3>Buat akun &amp; isi saldo</h3>
-        <p>Daftar dengan email, pilih nominal kredit, bayar lewat transfer bank atau QRIS. Saldo langsung masuk ke akun.</p>
+        <span class="step-n">1</span>
+        <h3>Isi saldo</h3>
+        <p>Top up mulai Rp 25.000 lewat transfer bank atau e-wallet. Saldo masuk seketika.</p>
       </li>
       <li>
-        <p class="step-no">2</p>
-        <h3>Buat API key</h3>
-        <p>Satu key per proyek, lengkap dengan batas anggaran sendiri supaya satu eksperimen tidak menghabiskan saldo.</p>
+        <span class="step-n">2</span>
+        <h3>Buat kunci API</h3>
+        <p>Beri nama kunci per proyek, atur batas biaya, lalu salin ke aplikasi.</p>
       </li>
       <li>
-        <p class="step-no">3</p>
-        <h3>Kirim request pertama</h3>
-        <p>Pakai endpoint kompatibel OpenAI. Pemakaian tercatat per request, saldo terpotong sesuai token yang terpakai.</p>
+        <span class="step-n">3</span>
+        <h3>Kirim permintaan</h3>
+        <p>Arahkan base URL ke tamirouter. Pemakaian langsung terlihat di dasbor.</p>
       </li>
     </ol>
   </div>
 </section>
-<section class="band" id="bukti" aria-labelledby="h-bukti">
-  <div class="shell">
-    <header class="band-head">
-      <p class="eyebrow">Kata pengguna</p>
-      <h2 id="h-bukti">Dipakai tim kecil yang menghitung<br>setiap rupiah pemakaian.</h2>
-    </header>
 
-    <figure class="quote-lead">
-      <blockquote>
-        <p>“Kami pindah dari tiga akun penyedia berbeda ke satu saldo tamirouter. Yang paling terasa bukan penghematannya, tapi bisa melihat biaya per fitur dan memutuskan model mana yang layak dipakai.”</p>
+<section class="quotes">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Dipakai tim produk</p>
+      <h2>Kata mereka yang menagih per token.</h2>
+    </div>
+    <blockquote class="big-quote">
+      <p>“Dulu kami pakai tiga akun berbeda untuk tiga model. Sekarang satu kunci, satu tagihan, dan biaya bulanan kami turun 38% karena router memilih model yang lebih murah untuk tugas rutin.”</p>
+      <footer>
+        <span class="ava" aria-hidden="true">RA</span>
+        <span><b>Rangga Aditama</b><small>Head of Engineering, Kanca Data</small></span>
+      </footer>
+    </blockquote>
+    <div class="quote-pair">
+      <blockquote class="small-quote">
+        <p>“Yang saya butuh cuma kunci API dan angka biaya yang jujur. Ini dua-duanya.”</p>
+        <footer><span class="ava" aria-hidden="true">NS</span><span><b>Nadia Suryani</b><small>Indie developer</small></span></footer>
       </blockquote>
-      <figcaption>
-        <span class="avatar" aria-hidden="true">RA</span>
-        <span class="who"><b>Rizky Ananda</b><span>CTO, Kanvas Data</span></span>
-      </figcaption>
-    </figure>
-
-    <div class="quotes">
-      <figure class="quote">
-        <blockquote><p>“Prototipe chatbot kami jalan dalam satu sore. Ganti base_url, sisanya tidak disentuh.”</p></blockquote>
-        <figcaption><span class="avatar" aria-hidden="true">SW</span><span class="who"><b>Sari Wulandari</b><span>Founder, Aksara AI</span></span></figcaption>
-      </figure>
-      <figure class="quote">
-        <blockquote><p>“Batas anggaran per API key menyelamatkan kami dari tagihan kejutan di akhir bulan.”</p></blockquote>
-        <figcaption><span class="avatar" aria-hidden="true">BP</span><span class="who"><b>Bagas Pratama</b><span>Lead Engineer, Ternak Tech</span></span></figcaption>
-      </figure>
+      <blockquote class="small-quote">
+        <p>“Batas biaya per kunci menyelamatkan kami waktu ada bug yang memanggil model mahal berulang.”</p>
+        <footer><span class="ava" aria-hidden="true">BP</span><span><b>Bayu Prakoso</b><small>Backend lead, Warungku</small></span></footer>
+      </blockquote>
     </div>
   </div>
 </section>
-
-<section class="band band-tint" id="harga" aria-labelledby="h-harga">
-  <div class="shell">
-    <header class="band-head">
-      <p class="eyebrow">Harga</p>
-      <h2 id="h-harga">Beli kredit sekali,<br>pakai sampai habis.</h2>
-      <p class="band-lede">Kredit tidak hangus dan tidak berubah nilai. Semua paket memberi akses ke model yang sama; yang berbeda hanya nominal dan bonusnya.</p>
-    </header>
+<section class="price" id="harga">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Paket token</p>
+      <h2>Beli token, bukan langganan.</h2>
+      <p class="sec-lede">Semua paket memakai endpoint dan fitur yang sama. Bedanya hanya jumlah saldo dan bonusnya.</p>
+    </div>
 
     <div class="plans">
       <article class="plan">
-        <h3>Coba Dulu</h3>
-        <p class="plan-for">Untuk menguji kualitas model sebelum dipakai produksi.</p>
-        <p class="plan-price">Rp 25.000</p>
-        <p class="plan-note">Tanpa bonus · sekali beli</p>
-        <ul class="plan-list">
-          <li>Semua model tersedia</li>
-          <li>3 API key</li>
-          <li>Riwayat 30 hari</li>
-          <li>Dukungan lewat email</li>
+        <h3 class="plan-n">Coba dulu</h3>
+        <p class="plan-p">Rp 25.000</p>
+        <p class="plan-s">untuk menguji integrasi</p>
+        <ul class="plan-f">
+          <li>Saldo Rp 25.000</li>
+          <li>Akses 48 model</li>
+          <li>1 kunci API</li>
+          <li>Dasbor pemakaian</li>
         </ul>
-        <a class="btn btn-line plan-btn" href="https://wa.me/6281234567890">Mulai kecil</a>
+        <a class="btn btn-line btn-full" href="#masuk">Pilih paket</a>
       </article>
 
-      <article class="plan plan-rec">
-        <p class="rec-tag">Paling dipilih</p>
-        <h3>Produk</h3>
-        <p class="plan-for">Untuk aplikasi berjalan dengan pemakaian harian.</p>
-        <p class="plan-price">Rp 100.000</p>
-        <p class="plan-note">Bonus 5% · kredit Rp 105.000</p>
-        <ul class="plan-list">
-          <li>Semua model tersedia</li>
-          <li>API key tanpa batas</li>
-          <li>Riwayat 90 hari</li>
-          <li>Batas anggaran per key</li>
+      <article class="plan feat-plan">
+        <p class="plan-tag">Paling dipilih</p>
+        <h3 class="plan-n">Produk</h3>
+        <p class="plan-p">Rp 100.000</p>
+        <p class="plan-s">bonus saldo 5%</p>
+        <ul class="plan-f">
+          <li>Saldo Rp 105.000</li>
+          <li>Akses 48 model + router pintar</li>
+          <li>5 kunci API per proyek</li>
+          <li>Batas biaya per kunci</li>
+          <li>Dukungan email</li>
         </ul>
-        <a class="btn btn-solid plan-btn" href="https://wa.me/6281234567890">Isi saldo</a>
+        <a class="btn btn-ink btn-full" href="#masuk">Pilih paket</a>
       </article>
 
       <article class="plan">
-        <h3>Skala</h3>
-        <p class="plan-for">Untuk tim dengan beberapa produk sekaligus.</p>
-        <p class="plan-price">Rp 500.000</p>
-        <p class="plan-note">Bonus 10% · kredit Rp 550.000</p>
-        <ul class="plan-list">
-          <li>Semua model tersedia</li>
-          <li>API key tanpa batas</li>
-          <li>Riwayat 90 hari</li>
-          <li>Pendampingan integrasi</li>
+        <h3 class="plan-n">Skala</h3>
+        <p class="plan-p">Rp 500.000</p>
+        <p class="plan-s">bonus saldo 10%</p>
+        <ul class="plan-f">
+          <li>Saldo Rp 550.000</li>
+          <li>Akses 48 model + router pintar</li>
+          <li>Kunci API tanpa batas</li>
+          <li>Ekspor tagihan CSV</li>
+          <li>Dukungan prioritas</li>
         </ul>
-        <a class="btn btn-line plan-btn" href="https://wa.me/6281234567890">Hubungi kami</a>
+        <a class="btn btn-line btn-full" href="#masuk">Pilih paket</a>
       </article>
     </div>
 
-    <div class="rate-card">
-      <div class="rate-head">
-        <h3>Tarif model populer</h3>
-        <p>Per 1K token, sudah termasuk biaya layanan.</p>
+    <div class="calc" id="kalkulator">
+      <div class="calc-head">
+        <h3>Hitung perkiraan biaya</h3>
+        <p>Masukkan volume token per bulan dan pilih model yang paling sering kamu pakai.</p>
       </div>
-      <ul class="rate-list">
-        <li><span class="rate-name">GPT-4o mini <i>OpenAI</i></span><span class="rate-val">Rp 0,15 <em>/</em> Rp 0,60</span></li>
-        <li><span class="rate-name">GPT-4o <i>OpenAI</i></span><span class="rate-val">Rp 37,5 <em>/</em> Rp 150</span></li>
-        <li><span class="rate-name">Claude Sonnet 4 <i>Anthropic</i></span><span class="rate-val">Rp 45 <em>/</em> Rp 225</span></li>
-        <li><span class="rate-name">Gemini 2.0 Flash <i>Google</i></span><span class="rate-val">Rp 0,15 <em>/</em> Rp 0,60</span></li>
-        <li><span class="rate-name">Llama 3.3 70B <i>Meta</i></span><span class="rate-val">Rp 9 <em>/</em> Rp 12</span></li>
-        <li><span class="rate-name">DeepSeek V3 <i>DeepSeek</i></span><span class="rate-val">Rp 4,2 <em>/</em> Rp 8,4</span></li>
-      </ul>
-      <p class="rate-foot">Urutan tarif: masukan / keluaran. Tarif dapat berubah mengikuti penyedia — perubahan diumumkan 7 hari sebelumnya.</p>
+      <div class="calc-body">
+        <div class="calc-fields">
+          <label class="field">
+            <span>Model</span>
+            <select id="calcModel">
+              <option value="0">GPT-4o mini</option>
+              <option value="1">GPT-4o</option>
+              <option value="2">Claude Sonnet 4</option>
+              <option value="3">Claude Haiku 3.5</option>
+              <option value="4">Gemini 2.0 Flash</option>
+              <option value="5">Gemini 2.5 Pro</option>
+              <option value="6">DeepSeek V3</option>
+              <option value="7">Llama 3.3 70B</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Token per bulan: <b id="volLabel">5.000.000</b></span>
+            <input id="volume" type="range" min="100000" max="100000000" step="100000" value="5000000">
+          </label>
+        </div>
+        <div class="calc-out" aria-live="polite">
+          <p class="calc-lbl">Perkiraan tagihan</p>
+          <p class="calc-val" id="calcTotal">Rp 76.000</p>
+          <p class="calc-note" id="calcNote">Setara paket Produk (Rp 100.000)</p>
+        </div>
+      </div>
+      <p class="calc-fine">Perkiraan memakai asumsi 70% token masukan dan 30% keluaran. Tagihan akhir mengikuti pemakaian sebenarnya.</p>
     </div>
   </div>
 </section>
 
-<section class="band" id="tanya" aria-labelledby="h-tanya">
-  <div class="shell band-split">
-    <header class="band-head band-head-side">
-      <p class="eyebrow">Tanya jawab</p>
-      <h2 id="h-tanya">Hal yang paling<br>sering ditanyakan.</h2>
-      <p class="band-lede">Belum terjawab? Kirim pesan, kami balas pada hari kerja.</p>
-      <a class="btn btn-line" href="mailto:halo@tamirouter.id">Tanya lewat email</a>
-    </header>
-
-    <div class="faq">
-      <details open>
-        <summary>Apa sebenarnya “token” di sini?<span class="plus" aria-hidden="true"></span></summary>
-        <div class="faq-body"><p>Token adalah potongan teks yang diproses model — kira-kira ¾ kata. Setiap request dihitung dari jumlah token masuk (prompt) dan token keluar (jawaban), lalu dikalikan tarif model yang dipakai.</p></div>
+<section class="faq" id="tanya">
+  <div class="wrap faq-wrap">
+    <div class="faq-head">
+      <p class="eyebrow">FAQ</p>
+      <h2>Pertanyaan yang sering diajukan.</h2>
+      <p class="sec-lede">Butuh detail teknis? Lihat dokumentasi API atau kirim pertanyaan ke <a class="lnk" href="mailto:halo@tamirouter.id">halo@tamirouter.id</a>.</p>
+    </div>
+    <div class="faq-list">
+      <details class="qa" open>
+        <summary>Apakah ada biaya langganan bulanan?</summary>
+        <div class="qa-body"><p>Tidak ada. Kamu hanya membayar token yang benar-benar terpakai. Saldo tidak hangus dan tidak ada biaya per anggota tim.</p></div>
       </details>
-      <details>
-        <summary>Apakah saya harus berlangganan bulanan?<span class="plus" aria-hidden="true"></span></summary>
-        <div class="faq-body"><p>Tidak. Kamu membeli kredit sekali, dan kredit itu berkurang sesuai pemakaian. Tidak ada tagihan berulang, tidak ada minimum pemakaian bulanan.</p></div>
+      <details class="qa">
+        <summary>Metode pembayaran apa saja yang tersedia?</summary>
+        <div class="qa-body"><p>Transfer bank (BCA, Mandiri, BNI, BRI) dan e-wallet (GoPay, OVO, DANA, ShopeePay). Pembayaran otomatis terverifikasi dalam hitungan detik.</p></div>
       </details>
-      <details>
-        <summary>Bagaimana cara mulai dari kode yang sudah ada?<span class="plus" aria-hidden="true"></span></summary>
-        <div class="faq-body"><p>Ganti <code>base_url</code> menjadi <code>https://api.tamirouter.id/v1</code> dan pakai API key tamirouter. Nama model dan format request tetap sama seperti API OpenAI, jadi SDK yang sudah ada langsung jalan.</p></div>
+      <details class="qa">
+        <summary>Apakah saya harus menulis ulang kode aplikasi?</summary>
+        <div class="qa-body"><p>Tidak. Endpoint kami kompatibel dengan API OpenAI, jadi cukup ganti base URL dan kunci API. SDK, LangChain, dan klien HTTP lain tetap bekerja.</p></div>
       </details>
-      <details>
-        <summary>Apakah kredit bisa hangus?<span class="plus" aria-hidden="true"></span></summary>
-        <div class="faq-body"><p>Kredit tidak hangus selama akun aktif, dan bisa dipakai untuk proyek mana pun di akun yang sama. Kalau satu API key dicabut, sisa kredit tetap ada di akun.</p></div>
+      <details class="qa">
+        <summary>Bagaimana cara mencegah pemakaian berlebih?</summary>
+        <div class="qa-body"><p>Setiap kunci API bisa diberi batas biaya harian dan bulanan. Bila batas tercapai, permintaan ditolak dan kamu menerima notifikasi email.</p></div>
       </details>
-      <details>
-        <summary>Data yang saya kirim disimpan?<span class="plus" aria-hidden="true"></span></summary>
-        <div class="faq-body"><p>Isi prompt dan jawaban tidak disimpan untuk pelatihan. Yang kami simpan adalah metadata request — model, jumlah token, biaya, waktu — agar bisa kamu audit di dasbor.</p></div>
+      <details class="qa">
+        <summary>Apakah data percakapan saya disimpan?</summary>
+        <div class="qa-body"><p>Permintaan diteruskan ke penyedia model dan tidak kami simpan untuk pelatihan. Log pemakaian hanya menyimpan metadata seperti model, jumlah token, dan biaya.</p></div>
       </details>
-      <details>
-        <summary>Bisa dapat faktur untuk keperluan kantor?<span class="plus" aria-hidden="true"></span></summary>
-        <div class="faq-body"><p>Bisa. Faktur atas nama perusahaan tersedia untuk pembelian di atas Rp 100.000. Sertakan nama dan NPWP saat mengisi saldo lewat WhatsApp.</p></div>
+      <details class="qa">
+        <summary>Bisakah saya memakai beberapa model dalam satu aplikasi?</summary>
+        <div class="qa-body"><p>Bisa. Pilih model lewat parameter <span class="mono">model</span> di setiap permintaan, atau biarkan router memilih yang termurah sesuai tugas.</p></div>
       </details>
     </div>
   </div>
 </section>
 
-<section class="close-band" aria-labelledby="h-close">
-  <div class="shell close-in">
-    <div>
-      <h2 id="h-close">Mulai dari satu API key.</h2>
-      <p>Isi saldo Rp 25.000, kirim request pertama hari ini.</p>
+<section class="close" id="masuk">
+  <div class="wrap close-in">
+    <div class="close-txt">
+      <h2>Mulai integrasi hari ini.</h2>
+      <p>Satu akun untuk 48 model AI terbaik. Tanpa kontrak bulanan, bayar murni sesuai pemakaian.</p>
     </div>
-    <div class="close-acts">
-      <a class="btn btn-light" href="https://wa.me/6281234567890">Beli token</a>
-      <a class="btn btn-outline-light" href="mailto:halo@tamirouter.id">Tanya dulu</a>
+    <div class="close-act">
+      <a class="btn btn-inv btn-lg" href="mailto:halo@tamirouter.id?subject=Daftar%20tamirouter">Buat akun gratis</a>
+      <a class="btn btn-inv-line btn-lg" href="#harga">Lihat paket</a>
     </div>
   </div>
 </section>
 
-<footer class="site-foot" id="dok">
-  <div class="shell foot-in">
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
     <div class="foot-brand">
-      <a class="brand" href="#top" aria-label="tamirouter, kembali ke atas">
-        <svg class="brand-mark" viewBox="0 0 28 28" aria-hidden="true" focusable="false"><path d="M5 7h18M14 7v15" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M8.5 13.5h11" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" opacity=".45"/><circle cx="14" cy="21.5" r="1.9" fill="currentColor"/></svg>
-        <span class="brand-word">tamirouter</span>
+      <a class="brand" href="#top" aria-label="tamirouter, ke awal halaman">
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="brand-mark"><rect x="2" y="2" width="6" height="6"/><rect x="10" y="2" width="6" height="6" opacity=".45"/><rect x="2" y="10" width="6" height="6" opacity=".45"/><rect x="10" y="10" width="6" height="6"/><rect x="16" y="8" width="6" height="6"/><rect x="10" y="18" width="6" height="4" opacity=".7"/></svg>
+        <span>tamirouter</span>
       </a>
-      <p class="foot-note">Token AI prabayar untuk produk yang sedang dibangun. Dikelola dari Indonesia.</p>
-      <a class="foot-mail" href="mailto:halo@tamirouter.id">halo@tamirouter.id</a>
+      <p class="foot-note">Gateway token AI prabayar untuk developer Indonesia. Dikelola dari Yogyakarta.</p>
+      <a class="lnk" href="mailto:halo@tamirouter.id">halo@tamirouter.id</a>
     </div>
 
-    <nav class="foot-cols" aria-label="Tautan footer">
-      <div>
-        <h3>Produk</h3>
-        <ul><li><a href="#model">Model &amp; tarif</a></li><li><a href="#harga">Paket kredit</a></li><li><a href="#cara">Cara kerja</a></li><li><a href="#dok">Dokumentasi API</a></li></ul>
-      </div>
-      <div>
-        <h3>Perusahaan</h3>
-        <ul><li><a href="#bukti">Pengguna</a></li><li><a href="#tanya">Tanya jawab</a></li><li><a href="mailto:halo@tamirouter.id">Kontak</a></li></ul>
-      </div>
-      <div>
-        <h3>Legal</h3>
-        <ul><li><a href="#dok">Ketentuan layanan</a></li><li><a href="#dok">Kebijakan privasi</a></li><li><a href="#dok">Kebijakan pemakaian</a></li></ul>
-      </div>
+    <nav class="foot-col" aria-label="Produk">
+      <h3>Produk</h3>
+      <ul>
+        <li><a href="#model">Model</a></li>
+        <li><a href="#harga">Paket token</a></li>
+        <li><a href="#kalkulator">Kalkulator biaya</a></li>
+        <li><a href="#dev">Router pintar</a></li>
+      </ul>
+    </nav>
+
+    <nav class="foot-col" aria-label="Developer">
+      <h3>Developer</h3>
+      <ul>
+        <li><a href="#dev">Dokumentasi API</a></li>
+        <li><a href="#tanya">Panduan awal</a></li>
+        <li><a href="#masuk">Kunci API</a></li>
+        <li><a href="#tanya">Status layanan</a></li>
+      </ul>
+    </nav>
+
+    <nav class="foot-col" aria-label="Perusahaan">
+      <h3>Perusahaan</h3>
+      <ul>
+        <li><a href="#tanya">Tentang kami</a></li>
+        <li><a href="#tanya">Kebijakan privasi</a></li>
+        <li><a href="#tanya">Syarat layanan</a></li>
+        <li><a href="#tanya">Bantuan</a></li>
+      </ul>
     </nav>
   </div>
-  <div class="shell foot-base">
-    <p>© 2026 tamirouter. Seluruh harga dalam rupiah.</p>
-    <ul class="social" aria-label="Media sosial">
-      <li><a href="#dok">GitHub</a></li>
-      <li><a href="#dok">X</a></li>
-      <li><a href="#dok">LinkedIn</a></li>
+
+  <div class="wrap foot-base">
+    <p>© 2026 tamirouter. Seluruh harga dalam Rupiah dan belum termasuk PPN.</p>
+    <ul class="social">
+      <li><a href="#tanya" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.85-2.35 4.7-4.58 4.94.36.31.68.92.68 1.86v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2z" fill="currentColor"/></svg></a></li>
+      <li><a href="#tanya" aria-label="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h4.2l4.1 5.6L17.3 3H20l-6.3 7.4L20.5 21h-4.2l-4.4-6-4.9 6H4.3l6.7-8L4 3z" fill="currentColor"/></svg></a></li>
+      <li><a href="#tanya" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5A2 2 0 1 1 5 7.5a2 2 0 0 1 0-4zM3.4 9h3.3v11.5H3.4zM9.4 9h3.1v1.6c.5-.9 1.7-1.9 3.4-1.9 2.6 0 3.7 1.7 3.7 4.6v7.2h-3.3v-6.4c0-1.6-.6-2.4-1.8-2.4-1.3 0-2.1.9-2.1 2.4v6.4H9.4z" fill="currentColor"/></svg></a></li>
     </ul>
   </div>
 </footer>
 
 <script src="script.js"></script>
-</main>
 </body>
 </html>
