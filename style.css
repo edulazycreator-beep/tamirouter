@@ -55,6 +55,7 @@ ul,ol{padding:0;list-style:none}
 .nav > a:not(.btn):hover{color:var(--ink);background:var(--bg-2)}
 .nav-mobile-act{display:none}
 .head-act{margin-left:auto;display:flex;align-items:center;gap:6px;flex:none;min-width:0}
+.nav-backdrop{display:none}
 .head-link{text-decoration:none;font-size:15px;color:var(--sub);padding:8px 12px;border-radius:var(--r-btn)}
 .head-link:hover{color:var(--ink);background:var(--bg-2)}
 .menu-btn{display:none;flex:none;width:42px;height:42px;border:1px solid var(--line);background:transparent;border-radius:var(--r-btn);padding:0;cursor:pointer;position:relative}
@@ -276,7 +277,7 @@ input[type=range]:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
   }
   .nav.open{transform:translateY(0);visibility:visible;box-shadow:0 18px 40px -22px rgba(20,22,20,.28)}
   .nav{max-height:calc(100dvh - 66px);overflow-y:auto;overscroll-behavior:contain}
-  .nav-backdrop{position:fixed;inset:66px 0 0 0;z-index:40;background:rgba(20,22,20,.32);border:0;padding:0;opacity:0;pointer-events:none;transition:opacity .24s ease}
+  .nav-backdrop{display:block;position:fixed;inset:66px 0 0 0;z-index:40;background:rgba(20,22,20,.32);border:0;padding:0;opacity:0;pointer-events:none;transition:opacity .24s ease}
   .nav-backdrop.show{opacity:1;pointer-events:auto}
   body.menu-open{overflow:hidden}
   .nav > a:not(.btn){padding:14px 6px;font-size:16px;border-bottom:1px solid var(--hair);border-radius:0}
