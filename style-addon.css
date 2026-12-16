@@ -1,0 +1,27 @@
+/* tamirouter — tambahan kecil di atas style.css
+   1) offset anchor: header sticky setinggi 66px sebelumnya menutupi judul section
+   2) gaya halaman 404 (404.html) */
+
+/* ---------- 1. offset anchor ---------- */
+/* scroll-padding-top berlaku untuk semua lompatan anchor & :target,
+   scroll-margin-top menjaga tetap benar bila ada scrollIntoView dari skrip */
+html{scroll-padding-top:82px}
+[id]{scroll-margin-top:82px}
+@media (max-width:900px){
+  html{scroll-padding-top:74px}
+  [id]{scroll-margin-top:74px}
+}
+
+/* ---------- 2. halaman 404 ---------- */
+.nf{padding:clamp(72px,10vw,132px) 0 clamp(72px,9vw,112px)}
+.nf-code{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc-d);margin:0 0 20px}
+.nf h1{font-size:clamp(32px,6vw,58px);line-height:1.04;letter-spacing:-.032em;font-weight:600;margin:0 0 16px;text-wrap:balance}
+.nf p{font-size:16.5px;color:var(--sub);max-width:54ch;margin:0}
+.nf-act{display:flex;gap:10px;flex-wrap:wrap;margin:28px 0 0}
+.nf-links{margin:44px 0 0;padding:24px 0 0;border-top:1px solid var(--hair);display:flex;flex-wrap:wrap;gap:12px 24px}
+.nf-links a{font-size:14.5px;color:var(--acc-d);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.nf-links a:hover{color:var(--ink)}
+@media (max-width:520px){
+  .nf-act{flex-direction:column}
+  .nf-act .btn{width:100%}
+}
