@@ -19,7 +19,7 @@
   --inv-tx:#f7f8f3;
   --inv-sub:#d0d4c9;
   --line:#81877c;
-  --hair:#b6beb0;
+  --hair:#8f978a;
   --card:#fbfcf8;
   --r-card:14px;
   --r-ui:10px;
@@ -85,13 +85,18 @@ ul,ol{padding:0;list-style:none}
 .btn-ink{background:var(--ink);color:var(--inv-tx)}
 .btn-ink:hover{background:#000}
 .btn:active{transform:translateY(1px)}
+.btn:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.btn[disabled],.btn[aria-disabled="true"]{opacity:.55;cursor:not-allowed;transform:none}
+.btn[disabled]:hover,.btn[aria-disabled="true"]:hover{background:inherit}
 .btn-plain{background:transparent;color:var(--ink);border-color:var(--line)}
 .btn-plain:hover{background:var(--bg-2);border-color:var(--ink)}
 .btn-line{background:transparent;color:var(--ink);border-color:var(--line)}
 .btn-line:hover{background:var(--bg-2)}
+.btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn-ghost:hover{background:var(--bg-2);border-color:var(--ink)}
 .btn-inv{background:var(--inv-tx);color:var(--ink)}
 .btn-inv:hover{background:#fff}
-.btn-inv-line{background:transparent;color:var(--inv-tx);border-color:#5d635a}
+.btn-inv-line{background:transparent;color:var(--inv-tx);border-color:#8b9287}
 .btn-inv-line:hover{background:#22251f;border-color:var(--inv-tx)}
 .btn-lg{padding:15px 24px;font-size:16px}
 .btn-full{width:100%}
@@ -350,4 +355,48 @@ input[type=range]:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+}
+
+/* ---------- halaman legal ---------- */
+.legal{padding:clamp(56px,7vw,96px) 0 clamp(64px,8vw,104px)}
+.legal h1{font-size:clamp(32px,5vw,52px);line-height:1.06;letter-spacing:-.03em;font-weight:600;margin:0 0 14px}
+.legal-meta{font-size:14px;color:var(--mut);margin:0 0 40px}
+.legal-toc{border:1px solid var(--hair);border-radius:var(--r-card);background:var(--card);padding:22px 24px;margin:0 0 48px}
+.legal-toc h2{font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);font-weight:400;margin:0 0 14px}
+.legal-toc ol{display:grid;gap:8px;counter-reset:none}
+.legal-toc a{font-size:14.5px;color:var(--sub);text-decoration:none}
+.legal-toc a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.legal-sec{padding:0 0 34px;margin:0 0 34px;border-bottom:1px solid var(--hair)}
+.legal-sec:last-of-type{border-bottom:0}
+.legal-sec h2{font-size:clamp(20px,2.4vw,26px);line-height:1.2;letter-spacing:-.02em;font-weight:600;margin:0 0 14px}
+.legal-sec p{font-size:16px;color:var(--sub);margin:0 0 14px;max-width:72ch}
+.legal-sec ul{display:grid;gap:10px;margin:0 0 14px;padding-left:0;max-width:72ch}
+.legal-sec ul li{position:relative;padding-left:18px;font-size:16px;color:var(--sub)}
+.legal-sec ul li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;background:var(--acc);border-radius:1px}
+.legal-sec strong{color:var(--ink);font-weight:600}
+.legal-foot{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:8px}
+.legal-foot p{font-size:15px;color:var(--sub);margin:0;max-width:56ch}
+@media (max-width:560px){
+  .legal-toc{padding:18px 18px}
+  .legal-foot{flex-direction:column;align-items:flex-start}
+  .legal-foot .btn{width:100%}
+}
+
+/* --- status layanan --- */
+.status{padding:var(--sec-t) 0 var(--sec-b)}
+.status-list{list-style:none;margin:40px 0 0;padding:0;border-top:1px solid var(--line)}
+.status-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:16px;align-items:center;padding:18px 0;border-bottom:1px solid var(--hair)}
+.status-dot{width:10px;height:10px;border-radius:50%;flex:none}
+.status-dot.ok{background:var(--acc)}
+.status-name{font-size:16px;color:var(--ink)}
+.status-name .mono{font-family:var(--mono);font-size:13.5px;color:var(--mut);margin-left:6px}
+.status-val{font-size:14.5px;color:var(--acc-d);font-weight:600;white-space:nowrap}
+.status-up{font-family:var(--mono);font-size:13px;color:var(--mut);white-space:nowrap}
+.status-note{margin:22px 0 0;font-size:15px;color:var(--sub);max-width:640px}
+@media (max-width:640px){
+  .status{padding:85px 0 64px}
+  .status-row{grid-template-columns:auto minmax(0,1fr);gap:6px 12px;padding:16px 0}
+  .status-val{grid-column:2;font-size:14px}
+  .status-up{grid-column:2;font-size:12.5px}
+  .status-name .mono{display:block;margin-left:0}
 }
