@@ -6,13 +6,27 @@
 <title>tamirouter — satu kunci untuk berbagai model AI</title>
 <meta name="description" content="tamirouter adalah gateway token AI prabayar: satu kunci API untuk OpenAI, Claude, Gemini, DeepSeek, Qwen, dan Llama. Bayar murni sesuai pemakaian, tanpa langganan.">
 <meta name="theme-color" content="#f6f7f2">
+<link rel="canonical" href="https://edulazycreator-beep.github.io/tamirouter/">
+<meta property="og:site_name" content="tamirouter">
+<meta property="og:locale" content="id_ID">
 <meta property="og:title" content="tamirouter — satu kunci untuk berbagai model AI">
 <meta property="og:description" content="Satu kunci API, 48 model AI, tagihan per token. Tanpa biaya bulanan, saldo tidak hangus.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://edulazycreator-beep.github.io/tamirouter/">
+<meta property="og:image" content="https://edulazycreator-beep.github.io/tamirouter/assets/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="tamirouter — satu kunci untuk berbagai model AI, bayar per token tanpa biaya bulanan.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="tamirouter — satu kunci untuk berbagai model AI">
+<meta name="twitter:description" content="Satu kunci API, 48 model AI, tagihan per token. Tanpa biaya bulanan, saldo tidak hangus.">
+<meta name="twitter:image" content="https://edulazycreator-beep.github.io/tamirouter/assets/og.png">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/InstrumentSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/InstrumentSans-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style-addon.css">
 </head>
 <body>
 <a class="skip" href="#main">Lewati ke konten</a>
@@ -26,7 +40,7 @@
     <nav class="nav" id="nav" aria-label="Navigasi utama">
       <a href="#model">Model</a>
       <a href="#harga">Harga</a>
-      <a href="#dev">Developer</a>
+      <a href="#dev">Cara mulai</a>
       <a href="#tanya">FAQ</a>
       <div class="nav-mobile-act">
         <a class="btn btn-ghost" href="#masuk">Masuk</a>
@@ -396,15 +410,15 @@ client = OpenAI(
         <li><a href="#model">Model</a></li>
         <li><a href="#harga">Paket token</a></li>
         <li><a href="#kalkulator">Kalkulator biaya</a></li>
-        <li><a href="#dev">Router pintar</a></li>
+        <li><a href="#dev">Cara mulai</a></li>
       </ul>
     </nav>
 
     <nav class="foot-col" aria-label="Developer">
       <h3>Developer</h3>
       <ul>
-        <li><a href="#dev">Dokumentasi API</a></li>
-        <li><a href="#tanya">Panduan awal</a></li>
+        <li><a href="#dev">Panduan mulai</a></li>
+        <li><a href="#model">Contoh kode</a></li>
         <li><a href="#masuk">Kunci API</a></li>
         <li><a href="#status">Status layanan</a></li>
       </ul>
@@ -416,7 +430,7 @@ client = OpenAI(
         <li><a href="#tanya">Tentang kami</a></li>
         <li><a href="legal.html#privasi">Kebijakan privasi</a></li>
         <li><a href="legal.html">Syarat layanan</a></li>
-        <li><a href="#tanya">Bantuan</a></li>
+        <li><a href="mailto:halo@tamirouter.id">Bantuan</a></li>
       </ul>
     </nav>
   </div>
@@ -424,9 +438,9 @@ client = OpenAI(
   <div class="wrap foot-base">
     <p>© 2026 tamirouter. Seluruh harga dalam Rupiah dan belum termasuk PPN.</p>
     <ul class="social">
-      <li><a href="#tanya" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.85-2.35 4.7-4.58 4.94.36.31.68.92.68 1.86v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2z" fill="currentColor"/></svg></a></li>
-      <li><a href="#tanya" aria-label="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h4.2l4.1 5.6L17.3 3H20l-6.3 7.4L20.5 21h-4.2l-4.4-6-4.9 6H4.3l6.7-8L4 3z" fill="currentColor"/></svg></a></li>
-      <li><a href="#tanya" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5A2 2 0 1 1 5 7.5a2 2 0 0 1 0-4zM3.4 9h3.3v11.5H3.4zM9.4 9h3.1v1.6c.5-.9 1.7-1.9 3.4-1.9 2.6 0 3.7 1.7 3.7 4.6v7.2h-3.3v-6.4c0-1.6-.6-2.4-1.8-2.4-1.3 0-2.1.9-2.1 2.4v6.4H9.4z" fill="currentColor"/></svg></a></li>
+      <li><a href="mailto:halo@tamirouter.id" aria-label="Kirim email ke tamirouter"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 7l8.5 6 8.5-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a></li>
+      <li><a href="#status" aria-label="Status layanan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h4l2.5-6 3.5 12 3-8 2 2h5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+      <li><a href="legal.html" aria-label="Syarat layanan dan kebijakan privasi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 12h6M9 16h6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a></li>
     </ul>
   </div>
 </footer>
