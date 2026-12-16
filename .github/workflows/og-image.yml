@@ -1,9 +1,16 @@
-name: render og image
+name: render images
 
-# Sekali jalan: ubah assets/og-src.svg -> assets/og.png (1200x630),
-# lalu simpan hasilnya ke repo. Bisa dijalankan ulang manual dari tab Actions.
+# Render aset raster dari SVG, lalu simpan hasilnya ke repo:
+#   assets/og-src.svg         -> assets/og.png            (1200x630, pratinjau tautan)
+#   assets/apple-icon-src.svg -> assets/apple-touch-icon.png (180x180, iOS home screen)
+# Bisa dijalankan manual dari tab Actions bila SVG sumbernya diubah.
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - 'assets/og-src.svg'
+      - 'assets/apple-icon-src.svg'
+      - '.github/workflows/og-image.yml'
 
 permissions:
   contents: write
@@ -20,20 +27,21 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq librsvg2-bin fonts-liberation
 
-      - name: Render 1200x630
+      - name: Render aset
         run: |
           rsvg-convert -w 1200 -h 630 -o assets/og.png assets/og-src.svg
-          ls -l assets/og.png
-          file assets/og.png
+          rsvg-convert -w 180 -h 180 -o assets/apple-touch-icon.png assets/apple-icon-src.svg
+          ls -l assets/og.png assets/apple-touch-icon.png
+          file assets/og.png assets/apple-touch-icon.png
 
       - name: Commit hasil
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if [ -z "$(git status --porcelain assets/og.png)" ]; then
+          if [ -z "$(git status --porcelain assets/og.png assets/apple-touch-icon.png)" ]; then
             echo "Tidak ada perubahan."
             exit 0
           fi
-          git add assets/og.png
-          git commit -m "chore: render assets/og.png (1200x630) dari og-src.svg"
+          git add assets/og.png assets/apple-touch-icon.png
+          git commit -m "chore: render aset gambar dari SVG sumber (og.png + apple-touch-icon.png)"
           git push
