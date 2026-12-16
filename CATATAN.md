@@ -1,11 +1,12 @@
 # CATATAN — tamirouter
 
-Landing page SaaS token AI pay-as-you-go (statis). Empat halaman: beranda, dokumentasi, legal, 404.
+Landing page SaaS token AI pay-as-you-go (statis). Lima halaman: beranda, paket token, dokumentasi, legal, 404.
 
 ## Struktur
 - `models.js` — **satu sumber data** model & tarif + `TAMIR_FORM_ENDPOINT`, `TAMIR_EMAIL`. Semua halaman memuat ini lebih dulu dari `script.js`.
 - `script.js` — render tabel tarif & dropdown dari `models.js`, angka `[data-model-count]`, kalkulator, formulir, menu mobile, header scroll.
 - `style.css` + `style-addon.css` — **setiap halaman wajib memuat keduanya.**
+- `paket.html` — halaman paket token (kartu 3 paket, tabel perbandingan fitur, alur isi saldo, metode pembayaran, FAQ paket). Nav "Harga" di semua halaman menunjuk ke sini; `#paket` di beranda tetap ada sebagai ringkasan.
 - `docs.html` — dokumentasi API. `legal.html` — S&K + privasi. `404.html` — 404 bermerek.
 - `assets/og-src.svg` → `og.png`; `assets/apple-icon-src.svg` → `apple-touch-icon.png`; keduanya dirender workflow `render images`.
 - Terbit: https://edulazycreator-beep.github.io/tamirouter/

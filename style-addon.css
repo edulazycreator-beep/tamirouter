@@ -133,3 +133,18 @@ select.inp{
 .menu-btn{width:44px;height:44px}
 .menu-btn span{left:12px}
 .qa summary{padding-top:22px;padding-bottom:22px}
+
+/* ---------- 7. halaman paket token ---------- */
+/* kartu paket & tabel perbandingan di dalam .legal-sec */
+.legal-sec .plans{margin:26px 0 0}
+.legal-sec .tbl-wrap{margin:22px 0 0}
+.legal-sec .data-table th:first-child{white-space:normal}
+.legal-sec .data-table td{text-align:left}
+.legal-sec .steps{margin:24px 0 0}
+/* daftar FAQ di dalam .legal-sec memakai .qa dari beranda */
+.legal-sec .faq-list{margin:20px 0 0;border-top:1px solid var(--line)}
+.legal-sec .qa-body{max-width:72ch}
+@media (max-width:900px){
+  .legal-sec .plans{margin-top:22px}
+  .legal-sec .steps{gap:28px}
+}
