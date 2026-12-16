@@ -233,7 +233,7 @@ client = OpenAI(
     <div class="sec-head">
       <p class="eyebrow">Daftar model &amp; tarif</p>
       <h2><span data-model-count>8</span> model, satu daftar harga terbuka.</h2>
-      <p class="sec-lede">Tarif dalam Rupiah per 1.000 token, diambil dari harga penyedia model dan diperbarui saat penyedia mengubahnya. Daftar ini juga yang menjadi pilihan di kalkulator biaya.</p>
+      <p class="sec-lede">Tarif dalam Rupiah per 1.000 token, mengikuti harga penyedia model dan diperbarui saat penyedia mengubahnya. Daftar ini juga yang menjadi pilihan di kalkulator biaya.</p>
     </div>
 
     <div class="tbl-wrap">
@@ -262,6 +262,8 @@ client = OpenAI(
     <p class="rate-note"><b>Token masukan</b> = teks yang kamu kirim, <b>token keluaran</b> = jawaban model. Harga belum termasuk PPN. Penyedia Qwen tersedia lewat endpoint yang sama; hubungi kami untuk tarif terbarunya.</p>
   </div>
 </section>
+
+<span id="harga" aria-hidden="true"></span>
 
 <section class="price" id="paket">
   <div class="wrap">
@@ -342,8 +344,8 @@ client = OpenAI(
         </div>
         <div class="calc-out" aria-live="polite">
           <p class="calc-lbl">Perkiraan tagihan</p>
-          <p class="calc-val" id="calcTotal">Rp 76.000</p>
-          <p class="calc-note" id="calcNote">Masuk paket Produk (saldo Rp 105.000)</p>
+          <p class="calc-val" id="calcTotal">Rp 21.700</p>
+          <p class="calc-note" id="calcNote">Masuk paket Coba dulu (saldo Rp 25.000)</p>
         </div>
       </div>
       <p class="calc-fine">Perkiraan memakai asumsi 70% token masukan dan 30% keluaran. Tagihan akhir mengikuti pemakaian sebenarnya.</p>
@@ -418,6 +420,8 @@ client = OpenAI(
     </div>
   </div>
 </section>
+
+<span id="masuk" aria-hidden="true"></span>
 
 <section class="daftar" id="daftar">
   <div class="wrap">
