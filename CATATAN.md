@@ -30,3 +30,8 @@ Landing page SaaS token AI pay-as-you-go (statis, 1 halaman).
 - 2026-12-16 — Kontras diukur pada render (Playwright: warna teks efektif + bg diwarisi sampai ketemu non-transparan) untuk 143–147 pasangan teks di 390 & 1440 px, bukan dari nilai token → 0 pasangan gagal WCAG AA (normal 4.5 / besar 3.0) maupun APCA (Lc 60 isi, 45 display).
 - 2026-12-16 — `--hair` dinaikkan #dcdfd4 → #b6beb0 agar pemisah terbaca di ground #f6f7f2 (dekoratif, bukan kontrol).
 - 2026-12-16 — `--mut` #575c53 → #545950 dan `--inv-sub` #c7cbc0 → #d0d4c9, `.idx`/`.live` pakai `--acc-d` (#0a5f49) agar aksen kecil tetap ≥4.5:1.
+
+## Pelajaran
+- `.btn-ghost` dipakai di nav mobile tapi tak ada di CSS → tombol "Masuk" tanpa gaya → tambahkan aturan sebelum `.btn-inv`.
+- `--hair` 1,28:1 terlalu pucat untuk garis pemisah yang dibaca → naik ke `#8f978a` (3,0:1 di ground).
+- Bagian baru tanpa padding token membuat ritme band lain → pakai `var(--sec-t) var(--sec-b)`.
