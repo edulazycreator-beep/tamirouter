@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dokumentasi API — tamirouter</title>
+<meta name="description" content="Dokumentasi API tamirouter: base URL, autentikasi kunci API, contoh permintaan chat completions dalam curl/Python/Node, streaming, router otomatis, batas biaya, dan daftar kode error.">
+<meta name="theme-color" content="#f6f7f2">
+<link rel="canonical" href="https://edulazycreator-beep.github.io/tamirouter/docs.html">
+<meta property="og:site_name" content="tamirouter">
+<meta property="og:locale" content="id_ID">
+<meta property="og:title" content="Dokumentasi API — tamirouter">
+<meta property="og:description" content="Base URL, autentikasi, contoh kode, streaming, router otomatis, dan kode error.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://edulazycreator-beep.github.io/tamirouter/docs.html">
+<meta property="og:image" content="https://edulazycreator-beep.github.io/tamirouter/assets/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://edulazycreator-beep.github.io/tamirouter/assets/og.png">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/InstrumentSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/InstrumentSans-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style-addon.css">
+</head>
+<body>
+<a class="skip" href="#main">Lewati ke konten</a>
+
+<header class="head" id="top">
+  <div class="head-in">
+    <a class="brand" href="index.html" aria-label="tamirouter, ke beranda">
+      <svg viewBox="0 0 24 24" aria-hidden="true" class="brand-mark"><rect x="2" y="2" width="6" height="6"/><rect x="10" y="2" width="6" height="6" opacity=".45"/><rect x="2" y="10" width="6" height="6" opacity=".45"/><rect x="10" y="10" width="6" height="6"/><rect x="16" y="8" width="6" height="6"/><rect x="10" y="18" width="6" height="4" opacity=".7"/></svg>
+      <span>tamirouter</span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Navigasi utama">
+      <a href="index.html#tarif">Model &amp; tarif</a>
+      <a href="index.html#paket">Harga</a>
+      <a href="docs.html" aria-current="page">Dokumentasi</a>
+      <a href="index.html#tanya">FAQ</a>
+      <div class="nav-mobile-act">
+        <a class="btn btn-ghost" href="index.html#status">Status</a>
+        <a class="btn btn-ink" href="index.html#daftar">Daftar</a>
+      </div>
+    </nav>
+    <div class="head-act">
+      <a class="head-link" href="index.html#status">Status layanan</a>
+      <a class="btn btn-ink" href="index.html#daftar">Daftar <svg viewBox="0 0 16 16" aria-hidden="true" class="arw"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Buka menu"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<button class="nav-backdrop" id="navBackdrop" type="button" tabindex="-1" aria-hidden="true" aria-label="Tutup menu"></button>
+
+<main id="main" class="legal">
+  <div class="wrap">
+    <p class="eyebrow">Dokumentasi</p>
+    <h1>API tamirouter</h1>
+    <p class="legal-meta">Versi 1.0 · terakhir diperbarui 16 Desember 2026 · <a class="lnk" href="index.html#tarif">tarif per model</a></p>
+
+    <nav class="legal-toc" aria-label="Daftar isi">
+      <h2>Isi halaman</h2>
+      <ol>
+        <li><a href="#ringkas">Ringkasan</a></li>
+        <li><a href="#auth">Base URL &amp; autentikasi</a></li>
+        <li><a href="#mulai-cepat">Mulai cepat</a></li>
+        <li><a href="#chat">Endpoint chat completions</a></li>
+        <li><a href="#streaming">Streaming</a></li>
+        <li><a href="#router">Router otomatis</a></li>
+        <li><a href="#batas">Batas biaya &amp; kuota</a></li>
+        <li><a href="#error">Kode error</a></li>
+        <li><a href="#bantuan">Bantuan</a></li>
+      </ol>
+    </nav>
+
+    <section class="legal-sec" id="ringkas">
+      <h2>Ringkasan</h2>
+      <p>tamirouter adalah gateway yang meneruskan permintaan ke beberapa penyedia model AI lewat satu endpoint yang <strong>kompatibel dengan API OpenAI</strong>. Artinya: SDK OpenAI, LangChain, dan klien HTTP apa pun bisa dipakai tanpa pustaka khusus.</p>
+      <ul class="docs-list">
+        <li>Satu kunci API untuk semua model yang tersedia.</li>
+        <li>Satu tagihan dalam Rupiah, dipotong per token yang benar-benar terpakai.</li>
+        <li>Bisa memilih model secara eksplisit, atau membiarkan router memilih yang termurah.</li>
+      </ul>
+    </section>
+
+    <section class="legal-sec" id="auth">
+      <h2>Base URL &amp; autentikasi</h2>
+      <p>Semua permintaan dikirim ke base URL berikut dengan header <span class="mono">Authorization</span> berisi kunci API-mu.</p>
+      <div class="docs-h"><span>Base URL</span></div>
+      <pre class="docs-pre"><code>https://api.tamirouter.id/v1</code></pre>
+      <div class="docs-h"><span>Header wajib</span></div>
+      <pre class="docs-pre"><code>Authorization: Bearer tr_live_xxxxxxxxxxxxxxxxxxxx
+Content-Type: application/json</code></pre>
+      <ul class="docs-list">
+        <li>Kunci diawali <span class="mono">tr_live_</span> untuk pemakaian nyata dan <span class="mono">tr_test_</span> untuk uji coba.</li>
+        <li>Simpan kunci di variabel lingkungan, jangan pernah di kode yang masuk repositori atau di sisi browser.</li>
+        <li>Kunci yang bocor bisa dicabut kapan saja dari dasbor; permintaan berikutnya dengan kunci itu akan ditolak.</li>
+      </ul>
+    </section>
+
+    <section class="legal-sec" id="mulai-cepat">
+      <h2>Mulai cepat</h2>
+      <p>Satu permintaan utuh, tiga bahasa. Ganti <span class="mono">tr_live_...</span> dengan kunci yang kamu terima lewat email.</p>
+
+      <div class="docs-step">
+        <h3>curl</h3>
+        <pre class="docs-pre"><code>curl https://api.tamirouter.id/v1/chat/completions \
+  -H "Authorization: Bearer $TAMIR_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "gpt-4o-mini",
+    "messages": [
+      {"role": "user", "content": "Ringkas ini dalam satu kalimat: ..."}
+    ]
+  }'</code></pre>
+      </div>
+
+      <div class="docs-step">
+        <h3>Python (SDK OpenAI resmi)</h3>
+        <pre class="docs-pre"><code>import os
+from openai import OpenAI
+
+client = OpenAI(
+    base_url="https://api.tamirouter.id/v1",
+    api_key=os.environ["TAMIR_KEY"],
+)
+
+jawab = client.chat.completions.create(
+    model="gpt-4o-mini",
+    messages=[{"role": "user", "content": "Halo, siapa kamu?"}],
+)
+print(jawab.choices[0].message.content)</code></pre>
+      </div>
+
+      <div class="docs-step">
+        <h3>Node.js</h3>
+        <pre class="docs-pre"><code>import OpenAI from "openai";
+
+const client = new OpenAI({
+  baseURL: "https://api.tamirouter.id/v1",
+  apiKey: process.env.TAMIR_KEY,
+});
+
+const jawab = await client.chat.completions.create({
+  model: "llama-3.3-70b",
+  messages: [{ role: "user", content: "Halo!" }],
+});
+console.log(jawab.choices[0].message.content);</code></pre>
+      </div>
+    </section>
+
+    <section class="legal-sec" id="chat">
+      <h2>Endpoint chat completions</h2>
+      <p><span class="mono">POST /v1/chat/completions</span></p>
+      <div class="tbl-wrap">
+        <table class="data-table">
+          <caption>Parameter permintaan</caption>
+          <thead>
+            <tr><th scope="col">Parameter</th><th scope="col">Tipe</th><th scope="col">Wajib</th><th scope="col">Keterangan</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">model</th><td class="rt-vendor">string</td><td class="rt-vendor">ya</td><td class="rt-vendor">Nama model. Isi <span class="mono">auto</span> untuk router otomatis.</td></tr>
+            <tr><th scope="row">messages</th><td class="rt-vendor">array</td><td class="rt-vendor">ya</td><td class="rt-vendor">Daftar pesan dengan <span class="mono">role</span> dan <span class="mono">content</span>.</td></tr>
+            <tr><th scope="row">stream</th><td class="rt-vendor">boolean</td><td class="rt-vendor">tidak</td><td class="rt-vendor">Kirim potongan jawaban sambil dibuat. Default <span class="mono">false</span>.</td></tr>
+            <tr><th scope="row">temperature</th><td class="rt-vendor">number</td><td class="rt-vendor">tidak</td><td class="rt-vendor">0–2. Default mengikuti penyedia model.</td></tr>
+            <tr><th scope="row">max_tokens</th><td class="rt-vendor">integer</td><td class="rt-vendor">tidak</td><td class="rt-vendor">Batas panjang keluaran.</td></tr>
+            <tr><th scope="row">tools</th><td class="rt-vendor">array</td><td class="rt-vendor">tidak</td><td class="rt-vendor">Tool calling, format sama seperti API OpenAI.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top:18px">Respons mengikuti bentuk API OpenAI: <span class="mono">choices[0].message.content</span> berisi jawaban, dan <span class="mono">usage</span> berisi jumlah token masukan/keluaran yang kamu bayar.</p>
+      <pre class="docs-pre"><code>{
+  "id": "chatcmpl-...",
+  "model": "gpt-4o-mini",
+  "choices": [
+    { "index": 0, "message": { "role": "assistant", "content": "Halo! Saya asisten ..." } }
+  ],
+  "usage": { "prompt_tokens": 128, "completion_tokens": 42, "total_tokens": 170 }
+}</code></pre>
+    </section>
+
+    <section class="legal-sec" id="streaming">
+      <h2>Streaming</h2>
+      <p>Setel <span class="mono">stream: true</span> untuk menerima jawaban bertahap lewat Server-Sent Events. Tiap baris diawali <span class="mono">data:</span> dan diakhiri <span class="mono">data: [DONE]</span>.</p>
+      <pre class="docs-pre"><code>jawab = client.chat.completions.create(
+    model="gemini-2-0-flash",
+    messages=[{"role": "user", "content": "Tulis paragraf pendek."}],
+    stream=True,
+)
+for potong in jawab:
+    isi = potong.choices[0].delta.content
+    if isi:
+        print(isi, end="", flush=True)</code></pre>
+      <p>Bila koneksi terputus di tengah jalan, token yang sudah terkirim tetap dihitung. Untuk teks panjang, gunakan <span class="mono">max_tokens</span> agar biaya tetap terukur.</p>
+    </section>
+
+    <section class="legal-sec" id="router">
+      <h2>Router otomatis</h2>
+      <p>Kirim <span class="mono">"model": "auto"</span> dan tamirouter memilih model termurah yang memenuhi permintaanmu. Bila penyedia pilihan sedang gangguan, permintaan dialihkan otomatis ke model setara dan pemakaian tetap tercatat.</p>
+      <pre class="docs-pre"><code>{
+  "model": "auto",
+  "messages": [{"role": "user", "content": "Ringkas 3 halaman dokumen ini."}]
+}</code></pre>
+      <ul class="docs-list">
+        <li>Respons menyertakan model yang akhirnya dipakai, jadi kamu selalu tahu apa yang ditagihkan.</li>
+        <li>Kalau butuh model tertentu (misalnya untuk kualitas), cukup sebut namanya secara eksplisit.</li>
+        <li>Daftar nama model dan tarifnya ada di <a class="lnk" href="index.html#tarif">halaman model &amp; tarif</a>.</li>
+      </ul>
+    </section>
+
+    <section class="legal-sec" id="batas">
+      <h2>Batas biaya &amp; kuota</h2>
+      <p>Setiap kunci API bisa diberi plafon biaya harian dan bulanan dari dasbor. Ini pengaman utama terhadap bug yang memanggil model mahal berulang kali.</p>
+      <ul class="docs-list">
+        <li>Bila plafon tercapai, permintaan ditolak dengan status <span class="mono">429</span> dan tidak ada saldo yang terpotong.</li>
+        <li>Notifikasi email dikirim ke alamat terdaftar saat pemakaian mencapai 80% plafon.</li>
+        <li>Saldo tidak hangus selama akun aktif; tidak ada biaya bulanan untuk kunci yang menganggur.</li>
+      </ul>
+    </section>
+
+    <section class="legal-sec" id="error">
+      <h2>Kode error</h2>
+      <div class="tbl-wrap">
+        <table class="data-table">
+          <caption>Status HTTP yang mungkin kamu terima</caption>
+          <thead>
+            <tr><th scope="col">Status</th><th scope="col">Arti</th><th scope="col">Yang perlu dilakukan</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">400</th><td class="rt-vendor">Permintaan tidak valid</td><td class="rt-vendor">Periksa bentuk JSON, <span class="mono">messages</span>, dan nama parameter.</td></tr>
+            <tr><th scope="row">401</th><td class="rt-vendor">Kunci API salah atau dicabut</td><td class="rt-vendor">Pastikan header <span class="mono">Bearer</span> benar dan kunci masih aktif.</td></tr>
+            <tr><th scope="row">402</th><td class="rt-vendor">Saldo tidak cukup</td><td class="rt-vendor">Isi saldo; permintaan tidak diproses sehingga tidak ada tagihan.</td></tr>
+            <tr><th scope="row">429</th><td class="rt-vendor">Plafon biaya atau laju permintaan terlampaui</td><td class="rt-vendor">Tunggu, naikkan plafon, atau hubungi kami untuk kuota lebih besar.</td></tr>
+            <tr><th scope="row">503</th><td class="rt-vendor">Penyedia model sedang gangguan</td><td class="rt-vendor">Router mencoba model lain; bila semua gagal, coba lagi beberapa saat.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top:18px">Semua error mengembalikan JSON dengan bentuk <span class="mono">{ "error": { "code": "...", "message": "..." } }</span>. Sertakan <span class="mono">code</span> tersebut saat menghubungi kami agar penelusuran lebih cepat.</p>
+    </section>
+
+    <section class="legal-sec" id="bantuan">
+      <h2>Bantuan</h2>
+      <p>Ada bagian yang kurang jelas atau butuh contoh bahasa lain? Kirim pertanyaan ke <a class="lnk" href="mailto:halo@tamirouter.id">halo@tamirouter.id</a> — kami balas dalam 1 hari kerja. Untuk pertanyaan umum soal harga dan pembayaran, lihat <a class="lnk" href="index.html#tanya">FAQ</a>.</p>
+    </section>
+
+    <div class="legal-foot">
+      <p>Belum punya kunci API? Minta lewat formulir pendaftaran — tanpa biaya dan tanpa kontrak.</p>
+      <a class="btn btn-plain" href="index.html#daftar">Minta kunci API</a>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <a class="brand" href="index.html" aria-label="tamirouter, ke beranda">
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="brand-mark"><rect x="2" y="2" width="6" height="6"/><rect x="10" y="2" width="6" height="6" opacity=".45"/><rect x="2" y="10" width="6" height="6" opacity=".45"/><rect x="10" y="10" width="6" height="6"/><rect x="16" y="8" width="6" height="6"/><rect x="10" y="18" width="6" height="4" opacity=".7"/></svg>
+        <span>tamirouter</span>
+      </a>
+      <p class="foot-note">Gateway token AI prabayar untuk developer Indonesia. Dikelola dari Yogyakarta.</p>
+      <a class="lnk" href="mailto:halo@tamirouter.id">halo@tamirouter.id</a>
+    </div>
+
+    <nav class="foot-col" aria-label="Produk">
+      <h3>Produk</h3>
+      <ul>
+        <li><a href="index.html#tarif">Model &amp; tarif</a></li>
+        <li><a href="index.html#paket">Paket token</a></li>
+        <li><a href="index.html#kalkulator">Kalkulator biaya</a></li>
+        <li><a href="index.html#status">Status layanan</a></li>
+      </ul>
+    </nav>
+
+    <nav class="foot-col" aria-label="Developer">
+      <h3>Developer</h3>
+      <ul>
+        <li><a href="docs.html">Dokumentasi API</a></li>
+        <li><a href="docs.html#mulai-cepat">Mulai cepat</a></li>
+        <li><a href="docs.html#error">Kode error</a></li>
+        <li><a href="index.html#daftar">Kunci API</a></li>
+      </ul>
+    </nav>
+
+    <nav class="foot-col" aria-label="Perusahaan">
+      <h3>Perusahaan</h3>
+      <ul>
+        <li><a href="index.html#tanya">Tentang kami</a></li>
+        <li><a href="legal.html#privasi">Kebijakan privasi</a></li>
+        <li><a href="legal.html">Syarat layanan</a></li>
+        <li><a href="mailto:halo@tamirouter.id">Bantuan</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <div class="wrap foot-base">
+    <p>© 2026 tamirouter. Seluruh harga dalam Rupiah dan belum termasuk PPN.</p>
+    <ul class="social">
+      <li><a href="mailto:halo@tamirouter.id" aria-label="Kirim email ke tamirouter"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 7l8.5 6 8.5-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></a></li>
+      <li><a href="index.html#status" aria-label="Status layanan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h4l2.5-6 3.5 12 3-8 2 2h5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+      <li><a href="index.html" aria-label="Beranda tamirouter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 10v9h12v-9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></a></li>
+    </ul>
+  </div>
+</footer>
+
+<script src="models.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
