@@ -1,0 +1,39 @@
+name: render og image
+
+# Sekali jalan: ubah assets/og-src.svg -> assets/og.png (1200x630),
+# lalu simpan hasilnya ke repo. Bisa dijalankan ulang manual dari tab Actions.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Pasang rsvg-convert + font pengganti
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq librsvg2-bin fonts-liberation
+
+      - name: Render 1200x630
+        run: |
+          rsvg-convert -w 1200 -h 630 -o assets/og.png assets/og-src.svg
+          ls -l assets/og.png
+          file assets/og.png
+
+      - name: Commit hasil
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -z "$(git status --porcelain assets/og.png)" ]; then
+            echo "Tidak ada perubahan."
+            exit 0
+          fi
+          git add assets/og.png
+          git commit -m "chore: render assets/og.png (1200x630) dari og-src.svg"
+          git push
