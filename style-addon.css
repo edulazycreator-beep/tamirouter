@@ -37,11 +37,14 @@ html{scroll-padding-top:82px}
 .data-table thead th:nth-child(2){text-align:left}
 .data-table td,.data-table th[scope="row"]{
   padding:13px 18px;border-bottom:1px solid var(--hair);text-align:right;
-  font-variant-numeric:tabular-nums;white-space:nowrap;
+  font-variant-numeric:tabular-nums;
 }
 .data-table th[scope="row"]{text-align:left;font-weight:500;color:var(--ink);white-space:normal}
-.data-table td.rt-vendor{text-align:left;color:var(--mut);font-size:14px;white-space:nowrap}
-.data-table td.rt-num{color:var(--ink)}
+/* kolom teks (penyedia, keterangan, arti error) boleh membungkus:
+   tanpa ini, satu kalimat panjang memaksa tabel melebar dan menggeser
+   seluruh halaman ke samping di layar HP */
+.data-table td.rt-vendor{text-align:left;color:var(--mut);font-size:14px;white-space:normal}
+.data-table td.rt-num{color:var(--ink);white-space:nowrap}
 .data-table td.rt-num.is-out{color:var(--sub)}
 .data-table tbody tr:last-child td,.data-table tbody tr:last-child th{border-bottom:0}
 .rt-tag{
@@ -52,6 +55,9 @@ html{scroll-padding-top:82px}
 }
 .rate-note{font-size:13px;color:var(--mut);margin:14px 0 0}
 .rate-note b{font-weight:600;color:var(--sub)}
+
+/* section daftar model & tarif (sebelumnya tidak punya padding) */
+.tarif{padding:0 0 var(--sec-b)}
 
 /* ---------- 3. formulir ---------- */
 .daftar{padding:0 0 var(--sec-b)}
@@ -69,6 +75,12 @@ html{scroll-padding-top:82px}
 .inp:hover{border-color:var(--ink)}
 .inp:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-color:var(--acc)}
 textarea.inp{min-height:104px;resize:vertical;line-height:1.55}
+/* select ikut .inp: kembalikan ruang panah + gambar panah dari style.css
+   yang tertimpa oleh background/padding .inp */
+select.inp{
+  padding-right:38px;
+  background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5l5-5' fill='none' stroke='%23141614' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 14px center/11px 7px;
+}
 .form-note{font-size:12.5px;color:var(--mut);margin:14px 0 0;max-width:60ch}
 .form-msg{margin:14px 0 0;font-size:14px;display:none}
 .form-msg.show{display:block}
