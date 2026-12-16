@@ -20,6 +20,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://edulazycreator-beep.github.io/tamirouter/assets/og.png">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/InstrumentSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/InstrumentSans-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
@@ -35,18 +36,18 @@
       <span>tamirouter</span>
     </a>
     <nav class="nav" id="nav" aria-label="Navigasi utama">
-      <a href="index.html#model">Model</a>
-      <a href="index.html#harga">Harga</a>
-      <a href="index.html#dev">Cara mulai</a>
+      <a href="index.html#tarif">Model &amp; tarif</a>
+      <a href="index.html#paket">Harga</a>
+      <a href="docs.html">Dokumentasi</a>
       <a href="index.html#tanya">FAQ</a>
       <div class="nav-mobile-act">
-        <a class="btn btn-ghost" href="index.html#masuk">Masuk</a>
-        <a class="btn btn-ink" href="index.html#harga">Mulai sekarang</a>
+        <a class="btn btn-ghost" href="index.html#status">Status</a>
+        <a class="btn btn-ink" href="index.html#daftar">Daftar</a>
       </div>
     </nav>
     <div class="head-act">
-      <a class="head-link" href="index.html#masuk">Masuk</a>
-      <a class="btn btn-ink" href="index.html#harga">Mulai <svg viewBox="0 0 16 16" aria-hidden="true" class="arw"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="head-link" href="index.html#status">Status layanan</a>
+      <a class="btn btn-ink" href="index.html#daftar">Daftar <svg viewBox="0 0 16 16" aria-hidden="true" class="arw"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Buka menu"><span></span><span></span></button>
     </div>
   </div>
@@ -79,7 +80,7 @@
 
     <section class="legal-sec" id="s1">
       <h2>1. Penerimaan ketentuan</h2>
-      <p>Dengan membuat akun, membeli saldo, atau memakai kunci API tamirouter, kamu menyatakan telah membaca dan menyetujui ketentuan ini. Bila kamu mewakili perusahaan, kamu menyatakan berwenang mengikat perusahaan tersebut.</p>
+      <p>Dengan mengirim formulir pendaftaran, membeli saldo, atau memakai kunci API tamirouter, kamu menyatakan telah membaca dan menyetujui ketentuan ini. Bila kamu mewakili perusahaan, kamu menyatakan berwenang mengikat perusahaan tersebut.</p>
     </section>
 
     <section class="legal-sec" id="s2">
@@ -92,7 +93,7 @@
       <h2>3. Saldo, harga, dan pembayaran</h2>
       <p>tamirouter memakai model prabayar: kamu membeli saldo, lalu saldo dipotong sesuai jumlah token yang benar-benar terpakai. Tidak ada biaya langganan bulanan.</p>
       <ul>
-        <li>Harga per 1.000 token tercantum di halaman <a class="lnk" href="index.html#model">Model</a> dan dapat berubah mengikuti harga penyedia model.</li>
+        <li>Harga per 1.000 token tercantum di halaman <a class="lnk" href="index.html#tarif">Model &amp; tarif</a> dan dapat berubah mengikuti harga penyedia model.</li>
         <li>Saldo tidak hangus selama akun aktif.</li>
         <li>Semua harga dalam Rupiah dan belum termasuk PPN bila berlaku.</li>
         <li>Pembayaran yang sudah masuk tidak dapat dibatalkan sepihak, kecuali memenuhi ketentuan refund di bawah.</li>
@@ -125,7 +126,7 @@
 
     <section class="legal-sec" id="s6">
       <h2>6. Ketersediaan layanan</h2>
-      <p>Kami menargetkan waktu aktif 99,9% dan menampilkan kondisi layanan di bagian <a class="lnk" href="index.html#status">Status layanan</a>. Gangguan dari penyedia model di luar kendali kami dapat memengaruhi ketersediaan; dalam hal itu kami berupaya mengalihkan permintaan ke model lain bila tersedia.</p>
+      <p>Kami menargetkan waktu aktif 99,9% dan menampilkan kondisi layanan di bagian <a class="lnk" href="index.html#status">Status layanan</a>. Angka capaian di bagian itu diperbarui manual dan bukan hasil pemantauan otomatis. Gangguan dari penyedia model di luar kendali kami dapat memengaruhi ketersediaan; dalam hal itu kami berupaya mengalihkan permintaan ke model lain bila tersedia.</p>
     </section>
 
     <section class="legal-sec" id="s7">
@@ -152,10 +153,12 @@
       <h2>11. Kebijakan privasi</h2>
       <p>Kami mengumpulkan data yang diperlukan untuk menjalankan layanan: alamat email, riwayat transaksi, dan metadata pemakaian (model, jumlah token, biaya, waktu).</p>
       <ul>
+        <li><strong>Formulir pendaftaran</strong> mengirim nama, email, pilihan paket, dan catatan pemakaian. Data itu hanya dipakai untuk membalas permintaanmu.</li>
         <li><strong>Isi percakapan</strong> diteruskan ke penyedia model dan tidak kami simpan untuk pelatihan.</li>
         <li><strong>Log pemakaian</strong> disimpan maksimal 90 hari untuk keperluan penagihan dan penanganan sengketa.</li>
         <li><strong>Data tidak dijual</strong> kepada pihak ketiga. Kami hanya membagikannya kepada penyedia model dan payment gateway sejauh diperlukan untuk memproses permintaan dan pembayaran.</li>
         <li><strong>Permintaan data</strong>: kamu dapat meminta salinan atau penghapusan data akun dengan mengirim email ke <a class="lnk" href="mailto:halo@tamirouter.id">halo@tamirouter.id</a>.</li>
+        <li><strong>Tanpa pelacakan iklan</strong>: halaman ini tidak memasang piksel iklan maupun cookie pihak ketiga.</li>
       </ul>
     </section>
 
@@ -180,20 +183,20 @@
     <nav class="foot-col" aria-label="Produk">
       <h3>Produk</h3>
       <ul>
-        <li><a href="index.html#model">Model</a></li>
-        <li><a href="index.html#harga">Paket token</a></li>
+        <li><a href="index.html#tarif">Model &amp; tarif</a></li>
+        <li><a href="index.html#paket">Paket token</a></li>
         <li><a href="index.html#kalkulator">Kalkulator biaya</a></li>
-        <li><a href="index.html#dev">Cara mulai</a></li>
+        <li><a href="index.html#status">Status layanan</a></li>
       </ul>
     </nav>
 
     <nav class="foot-col" aria-label="Developer">
       <h3>Developer</h3>
       <ul>
-        <li><a href="index.html#dev">Panduan mulai</a></li>
-        <li><a href="index.html#model">Contoh kode</a></li>
-        <li><a href="index.html#masuk">Kunci API</a></li>
-        <li><a href="index.html#status">Status layanan</a></li>
+        <li><a href="docs.html">Dokumentasi API</a></li>
+        <li><a href="docs.html#mulai-cepat">Mulai cepat</a></li>
+        <li><a href="docs.html#error">Kode error</a></li>
+        <li><a href="index.html#daftar">Kunci API</a></li>
       </ul>
     </nav>
 
@@ -218,6 +221,7 @@
   </div>
 </footer>
 
+<script src="models.js"></script>
 <script src="script.js"></script>
 </body>
 </html>
