@@ -8,63 +8,67 @@ Terbit di GitHub Pages: <https://edulazycreator-beep.github.io/tamirouter/>
 
 | File | Isi |
 | --- | --- |
-| `index.html` | halaman utama (hero, fitur, paket, kalkulator, status, FAQ, CTA) |
+| `index.html` | halaman utama: hero, fitur, model & tarif, paket, kalkulator, status, FAQ, formulir pendaftaran |
+| `docs.html` | dokumentasi API: auth, contoh curl/Python/Node, endpoint, streaming, router, kode error |
 | `legal.html` | Syarat & Ketentuan + Kebijakan Privasi + kebijakan refund |
 | `404.html` | halaman 404 bermerek (dipakai otomatis oleh GitHub Pages) |
-| `style.css` | seluruh gaya; token warna/ukuran di `:root` |
-| `style-addon.css` | tambahan kecil: `scroll-padding-top` untuk anchor + gaya halaman 404 |
-| `script.js` | kalkulator biaya token + menu mobile + akordeon FAQ |
-| `robots.txt`, `sitemap.xml` | untuk mesin pencari |
-| `gen.py` | generator `assets/hero-pixel.svg` dan `assets/favicon.svg` (jalankan lokal, bukan bagian build) |
-| `assets/og-src.svg` → `assets/og.png` | gambar pratinjau saat tautan dibagikan (1200×630) |
-| `.github/workflows/og-image.yml` | merender ulang `og.png` dari `og-src.svg` (manual, tab Actions) |
+| **`models.js`** | **satu-satunya sumber data model & tarif** + konfigurasi formulir |
+| `script.js` | render tabel tarif, dropdown kalkulator, kalkulator biaya, formulir, menu mobile |
+| `style.css` | gaya utama; token warna/ukuran di `:root` |
+| `style-addon.css` | `color-scheme`, offset anchor, tabel data, formulir, blok kode, 404, target sentuh 44px |
+| `robots.txt`, `sitemap.xml`, `.nojekyll` | untuk mesin pencari & Pages |
+| `gen.py` | generator `assets/hero-pixel.svg` + `assets/favicon.svg` (lokal, bukan build) |
+| `assets/og-src.svg` → `og.png` | pratinjau tautan 1200×630 |
+| `assets/apple-icon-src.svg` → `apple-touch-icon.png` | ikon 180×180 untuk iOS |
+| `.github/workflows/og-image.yml` | merender kedua PNG di atas dari SVG sumber |
 
-## Bagian halaman (`index.html`)
+## Cara mengubah tarif atau menambah model
 
-1. Navbar sticky + logo
-2. Hero dengan ilustrasi piksel dan 3 angka kunci
-3. Baris penyedia model AI
-4. Kenapa tamirouter (3 baris bergantian dengan mockup UI)
-5. Cara mulai (3 langkah)
-6. Testimoni (masih contoh ilustrasi, diberi label jujur)
-7. Paket kredit: Coba Dulu Rp 25.000 · Produk Rp 100.000 · Skala Rp 500.000
-8. Kalkulator biaya interaktif
-9. Status layanan
-10. FAQ akordeon
-11. CTA penutup + footer
+**Cukup edit satu file: `models.js`.**
+
+```js
+window.TAMIR_MODELS = [
+  { label: 'GPT-4o mini', vendor: 'OpenAI', in: 2.3, out: 9.1, tag: 'termurah' },
+  ...
+];
+```
+
+- `in` / `out` = Rupiah per 1.000 token (masukan / keluaran).
+- `tag` opsional, tampil sebagai label kecil di tabel.
+- Setelah itu, **otomatis** ikut berubah: isi tabel tarif, opsi dropdown kalkulator, dan semua angka "N model" di halaman (ditandai `data-model-count`).
+- Tidak ada tarif yang ditulis di HTML lagi — jangan menambah angka tarif manual di `index.html`.
+
+## Formulir pendaftaran
+
+Sekarang ada section `#daftar` dengan validasi nama + email (tanpa backend).
+
+- **Mode bawaan (tanpa endpoint):** tombol menyusun email berisi nama, email, paket, catatan, lalu membuka aplikasi email pengguna. Tidak ada data yang tersimpan otomatis.
+- **Mode endpoint (disarankan untuk produksi):** isi `window.TAMIR_FORM_ENDPOINT` di `models.js` dengan URL penerima (Formspree, Tally, Google Apps Script, Worker sendiri). Kiriman dikirim via `fetch` JSON tanpa membuka aplikasi email.
+- Ubah `window.TAMIR_EMAIL` bila alamat email berubah.
 
 ## Yang perlu diganti sebelum dipakai sungguhan
 
-- **Email** `halo@tamirouter.id` — dipakai di CTA, FAQ, footer, dan `legal.html`. Pastikan domainnya aktif, kalau tidak semua tautan `mailto:` tidak terkirim.
-- **Tarif per model** — ubah di dua tempat sekaligus: array `RATES` di `script.js` dan opsi `<select id="calcModel">` di `index.html` (urutan harus sama).
-- **Harga paket** di bagian `#harga`.
-- **Endpoint API contoh** `https://api.tamirouter.id/v1`.
-- **Angka status layanan** dan tanggal insiden di `#status` (diperbarui manual).
-- **Nama penyedia** di baris logo masih teks biasa — ganti dengan logo resmi bila sudah ada izin pemakaian.
-- **Ikon sosial footer** saat ini mengarah ke `mailto:`, `#status`, dan `index.html` (semua berfungsi). Ganti dengan URL asli begitu akun resmi ada.
-
-> Catatan: nomor WhatsApp `6281234567890` yang disebut versi README lama **sudah tidak ada** di halaman. Semua jalur pendaftaran sekarang lewat email.
+- **Email** `halo@tamirouter.id` — muncul di CTA, FAQ, footer, `legal.html`, `docs.html`, dan fallback formulir. Pastikan domainnya aktif.
+- **Harga paket** di `#paket` (masih contoh: 25rb / 100rb / 500rb).
+- **Angka status** di `#status` **beserta baris "Diperbarui: …"** — diperbarui manual, jadi ganti tanggalnya setiap kali mengubah angka.
+- **Endpoint API contoh** `https://api.tamirouter.id/v1` (di `index.html` dan `docs.html`).
+- **Isi dokumentasi** — `docs.html` sekarang mendokumentasikan perilaku yang wajar untuk gateway gaya OpenAI. Pastikan cocok dengan implementasi sungguhan sebelum dipublikasikan.
+- **Nama penyedia** di baris logo masih teks biasa; ganti dengan logo resmi bila sudah ada izin.
+- **Ikon sosial footer** saat ini ke `mailto:`, `#status`, dan beranda — ganti dengan URL akun resmi begitu ada.
 
 ## URL kanonis
 
-Semua metadata memakai `https://edulazycreator-beep.github.io/tamirouter/`. Bila suatu saat pindah ke domain sendiri, ganti di:
-
-- `index.html` — `canonical`, `og:url`, `og:image`, `twitter:image`
-- `legal.html` — idem
-- `sitemap.xml`, `robots.txt`
-- `404.html` — semua tautan absolut `/tamirouter/...`
-
-## Cara mengubah tarif kalkulator
-
-Array `RATES` di `script.js` berisi pasangan `[masukan, keluaran]` per 1.000 token dalam Rupiah, berurutan sesuai opsi `<select>`. Contoh entri pertama `[2.3, 9.1]` = GPT-4o mini.
+Metadata memakai `https://edulazycreator-beep.github.io/tamirouter/`. Bila pindah domain, ganti di `index.html`, `docs.html`, `legal.html` (`canonical`, `og:url`, `og:image`, `twitter:image`), `sitemap.xml`, `robots.txt`, dan semua tautan absolut di `404.html`.
 
 ## Deploy
 
-Statis murni, tanpa build step. GitHub Pages dari branch `main`, folder `/`. Setiap push ke `main` memicu build Pages otomatis (1–2 menit).
+Statis murni, tanpa build step. GitHub Pages dari branch `main`, folder `/`. Push ke `main` memicu build Pages (1–2 menit). Workflow `render images` jalan otomatis bila `assets/og-src.svg` atau `assets/apple-icon-src.svg` berubah, dan bisa dipicu manual dari tab Actions.
 
 ## Verifikasi cepat setelah mengubah halaman
 
-1. Klik tiap tautan nav (Model, Harga, Cara mulai, FAQ) — judul section **tidak boleh** tertutup header (sudah dijaga `scroll-padding-top:82px`).
-2. Buka di lebar 320 px — tidak boleh ada scroll ke samping.
-3. Cek kalkulator: ganti model dan geser slider, angka harus berubah.
-4. Buka URL ngawur (mis. `/tamirouter/abc`) — harus muncul halaman 404, bukan putih polos.
+1. Klik tiap tautan nav (Model & tarif, Harga, Dokumentasi, FAQ) — judul section **tidak boleh** tertutup header (`scroll-padding-top:82px`).
+2. Buka `#daftar`, klik **Kirim permintaan** dengan email salah → harus muncul pesan error, bukan kirim.
+3. Ganti model di kalkulator dan geser slider → angka berubah; pilihan model harus sama dengan isi tabel tarif.
+4. Semua angka "N model" harus sama di hero, kartu paket, dan judul `#tarif`.
+5. Lebar 320 px: tidak boleh ada scroll ke samping.
+6. URL ngawur (mis. `/tamirouter/abc`) → halaman 404.
