@@ -111,7 +111,7 @@ ul,ol{padding:0;list-style:none}
 }
 .lede{font-size:17.5px;line-height:1.62;color:var(--sub);max-width:600px;margin:0 auto 32px}
 .hero-act{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-.trust{font-size:13px;color:var(--mut);margin:18px 0 0;letter-spacing:-.005em}
+.trust{font-size:13px;color:var(--mut);margin:18px 0 0;letter-spacing:0}
 .art{margin:56px 0 0;position:relative}
 .art img{width:100%;height:auto;aspect-ratio:2400/760;object-fit:cover;object-position:center bottom}
 .kpi{
