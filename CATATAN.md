@@ -24,3 +24,9 @@ Landing page SaaS token AI pay-as-you-go (statis, 1 halaman).
 - Judul hero `clamp(43px,7.1vw,84px)` terlalu besar untuk 320px → baris terakhir tinggal "AI." → ganti di `@media (max-width:560px)` jadi `clamp(27px,11.2vw - 4px,45px)` (≈11vw, bukan 7vw) supaya selalu 2 baris utuh; ukur jumlah baris lewat `Range.getClientRects()` (hitung `top` unik), jangan dari screenshot.
 - Grid kolom tanpa `minmax(0,1fr)` membuat `pre`/tabel memaksa min-content → halaman bisa di-scroll ke samping; bungkus juga `pre`/tabel sebagai wadah scroll sendiri (`overflow-x:auto`).
 - Verifikasi responsif wajib ukur `documentElement.scrollWidth == clientWidth` DAN hitung elemen dengan `right > clientWidth` di tiap lebar (280–1440), bukan hanya lihat screenshot.
+
+## Pelajaran
+- 2026-12-16 — Font Google (Instrument Sans + IBM Plex Mono) di-self-host: 6 file woff2 subset latin (±109 KB) di `assets/fonts`, `@font-face` lokal + `preload` 2 file kritis, CDN dihapus → halaman tetap benar walau tanpa internet & tanpa FOUT besar. Cek: `document.fonts.check(...)` → true, `[...document.fonts].length` = 6.
+- 2026-12-16 — Kontras diukur pada render (Playwright: warna teks efektif + bg diwarisi sampai ketemu non-transparan) untuk 143–147 pasangan teks di 390 & 1440 px, bukan dari nilai token → 0 pasangan gagal WCAG AA (normal 4.5 / besar 3.0) maupun APCA (Lc 60 isi, 45 display).
+- 2026-12-16 — `--hair` dinaikkan #dcdfd4 → #b6beb0 agar pemisah terbaca di ground #f6f7f2 (dekoratif, bukan kontrol).
+- 2026-12-16 — `--mut` #575c53 → #545950 dan `--inv-sub` #c7cbc0 → #d0d4c9, `.idx`/`.live` pakai `--acc-d` (#0a5f49) agar aksen kecil tetap ≥4.5:1.
